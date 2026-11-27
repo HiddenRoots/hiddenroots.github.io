@@ -143,8 +143,7 @@ h2,
 .main-nav a.current { background: var(--rust-dark); }
 
 .page-banner {
-  height: clamp(220px, 30vw, 390px);
-  object-position: center 47%;
+  height: auto;
 }
 
 .page-intro {
