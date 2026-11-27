@@ -222,7 +222,8 @@ h2,
 .step-card p { margin: 0; }
 
 .step-download {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   margin-top: .75rem;
   color: var(--rust-dark);
   font-weight: 700;
