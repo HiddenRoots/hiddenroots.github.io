@@ -61,12 +61,19 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  background: #f2f2ef;
+  scroll-behavior: smooth;
+}
 
 body {
+  width: 100%;
+  max-width: 1200px;
   margin: 0;
+  margin-inline: auto;
   color: var(--ink);
   background: var(--white);
+  box-shadow: 0 0 28px rgba(20, 63, 52, .12);
   font-family: "Lato", Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.65;
@@ -83,7 +90,7 @@ a { color: inherit; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1.4rem 1rem 1.25rem;
+  padding: 1rem 1rem .9rem;
   color: var(--white);
   text-align: center;
   text-decoration: none;
@@ -98,15 +105,15 @@ h2,
 
 .brand-name {
   color: var(--coral);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.5rem, 5vw, 3.7rem);
   font-weight: 700;
   line-height: 1;
 }
 
 .brand-subtitle {
-  margin-top: .5rem;
+  margin-top: .35rem;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.1rem, 2.5vw, 1.65rem);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
   font-style: italic;
 }
 
@@ -126,11 +133,11 @@ h2,
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 4.4rem;
+  min-height: 3.7rem;
   padding: .75rem 1rem;
   border-right: 1px solid rgba(255,255,255,.25);
   color: var(--white);
-  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
@@ -149,7 +156,7 @@ h2,
 .page-intro {
   max-width: 940px;
   margin: 0 auto;
-  padding: clamp(3.5rem, 7vw, 6rem) 1.5rem clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(2.75rem, 5vw, 4.25rem) 1.5rem clamp(2.25rem, 4vw, 3.25rem);
   text-align: center;
 }
 
@@ -253,7 +260,7 @@ h2,
 .hero {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: clamp(3.5rem, 7vw, 6rem) 1.5rem;
+  padding: clamp(2.75rem, 5vw, 4.25rem) 1.5rem;
   text-align: center;
 }
 
@@ -264,7 +271,7 @@ h2 {
   line-height: 1.15;
 }
 
-h1 { font-size: clamp(2.25rem, 5vw, 3.6rem); }
+h1 { font-size: clamp(2.15rem, 4vw, 3.1rem); }
 h2 { font-size: clamp(2rem, 4vw, 3rem); }
 
 .hero p {
@@ -354,6 +361,11 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
   .portrait { margin: 0 auto; }
   .about-preview p { margin-left: auto; margin-right: auto; }
   .steps-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1200px) {
+  html { background: var(--white); }
+  body { box-shadow: none; }
 }
 
 @media (max-width: 440px) {
