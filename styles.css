@@ -234,6 +234,12 @@ h2,
   text-decoration: none;
 }
 
+.resource-card-featured {
+  grid-column: 1 / -1;
+  justify-content: center;
+  text-align: center;
+}
+
 .resource-number {
   display: inline-flex;
   flex: 0 0 2.35rem;
