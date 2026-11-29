@@ -403,6 +403,27 @@ h2,
 .census-link-card:hover,
 .census-link-card:focus-visible { box-shadow: 0 5px 16px rgba(20, 63, 52, .14); }
 
+.resource-site-preview {
+  max-width: 717px;
+  margin: 1.75rem auto;
+  text-align: center;
+}
+
+.resource-site-preview a { display: inline-block; }
+
+.resource-site-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(20, 63, 52, .22);
+}
+
+.resource-site-preview figcaption {
+  margin-top: .55rem;
+  color: #655f57;
+  font-size: .9rem;
+}
+
 .census-note {
   margin-top: 1.35rem;
   padding: 1.15rem 1.25rem;
