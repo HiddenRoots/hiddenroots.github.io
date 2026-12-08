@@ -6,26 +6,31 @@
   <meta name="description" content="A friendly guide to finding, reading and saving Canadian census records for your family research.">
   <title>Census Records | Hidden Roots</title>
   <link rel="stylesheet" href="styles.css">
-<style>.hr-contact{background:#fff;border-top:3px solid #143f34;text-align:center;padding:35px 20px}.hr-contact h2{color:#994125;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.3rem;margin:0 0 8px}.hr-contact p{color:#26332e;margin:0 0 16px}.hr-contact .hr-btn{display:inline-block;padding:12px 24px;border-radius:4px;background:#143f34;color:#fff;text-decoration:none;font-weight:700}.hr-contact .hr-btn:hover{filter:brightness(.9)}</style></head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Hidden Roots home">
-      <span class="brand-name">Hidden Roots</span>
-      <span class="brand-subtitle">Where the Red River Flows</span>
-    </a>
-    <img class="heritage-banner page-banner" src="images/heritage-header.png" alt="A Red River cart, a woven Métis sash and historic standing stones">
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="where-to-begin.html">Where to Begin</a>
-      <a class="current" href="metis-resources.html" aria-current="page">Métis Resources</a>
-      <a href="research-services.html">Research Services</a>
-      <a href="presentations.html">Presentations</a>
-    </nav>
-  </header>
+<style>.hr-contact{background:#fff;border-top:3px solid #143f34;text-align:center;padding:35px 20px}.hr-contact h2{color:#994125;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.3rem;margin:0 0 8px}.hr-contact p{color:#26332e;margin:0 0 16px}.hr-contact .hr-btn{display:inline-block;padding:12px 24px;border-radius:4px;background:#143f34;color:#fff;text-decoration:none;font-weight:700}.hr-contact .hr-btn:hover{filter:brightness(.9)}</style><style>
+body.census-records-page{max-width:none;box-shadow:none;background:#f8f5ee;color:#26332e}
+.census-records-page .hr-wrap{width:min(100% - 64px,1320px);margin-inline:auto}
+.census-records-page .hr-head{background:#f8f5ee;border-bottom:1px solid #ddd7ca}
+.census-records-page .hr-head .hr-wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:20px}
+.census-records-page .hr-logo{display:flex;align-items:center;gap:13px;text-decoration:none;flex-shrink:0}
+.census-records-page .hr-logo img{width:65px;height:75px;object-fit:contain}
+.census-records-page .hr-logo strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.35rem;line-height:1;color:#994125}
+.census-records-page .hr-logo small{font-size:.9rem;color:#143f34}
+.census-records-page .hr-nav{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.census-records-page .hr-nav a{color:#143f34;text-decoration:none;font-weight:700;font-size:.95rem;padding-block:8px}
+.census-records-page .hr-nav a[aria-current],.census-records-page .hr-nav a:hover{text-decoration:underline;text-underline-offset:7px;color:#994125}
+.census-records-banner{padding:36px 0;background:#143f34;min-height:300px;display:flex;align-items:center;color:#fff;position:relative;isolation:isolate;overflow:hidden}.census-records-banner:before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/census-1911-unhighlighted.png") center 55% / cover no-repeat;filter:blur(12px);transform:scale(1.06);opacity:.65}.census-records-banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,40,31,.92) 0%,rgba(12,40,31,.73) 28%,rgba(12,40,31,.28) 46%,rgba(12,40,31,.08) 65%,rgba(12,40,31,.28) 82%,rgba(12,40,31,.78) 100%)}.census-record-desktop{position:absolute;z-index:-1;top:0;bottom:0;left:27%;width:66%;height:100%;object-fit:contain;object-position:center;mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%)}.census-records-banner .hr-wrap{margin-inline:auto}.census-records-banner p{width:30%;max-width:390px;text-wrap:pretty}
+.census-records-banner h1{color:#fff;font-size:clamp(2.6rem,4.5vw,3.8rem);margin:0 0 8px;line-height:inherit}
+.census-records-banner p{max-width:760px;margin:0;font-size:1.18rem;color:#fff}
+.census-photo-credit{font-size:.8rem;color:#5f5d58;text-align:right;margin:0;padding:8px 0}
+@media(max-width:1000px){.census-records-page .hr-head .hr-wrap{flex-wrap:wrap;gap:12px}.census-records-page .hr-nav{gap:16px}}
+@media(max-width:650px){.census-records-page .hr-wrap{width:calc(100% - 32px)}.census-records-page .hr-logo img{width:50px;height:60px}.census-records-page .hr-logo strong{font-size:2rem}.census-records-page .hr-nav{gap:8px 16px}.census-records-page .hr-nav a{font-size:.85rem}.census-records-banner{padding:28px 0;min-height:0;display:block}.census-records-banner:after{background-image:linear-gradient(180deg,rgba(12,40,31,.85),rgba(12,40,31,.15));background-size:cover}.census-records-banner:before{filter:blur(8px)}.census-records-banner p{width:100%}.census-record-mobile{display:block!important;width:100%;height:auto;margin-top:20px}}
+.census-record-mobile{display:none}@media(max-width:650px){.census-record-desktop{display:none}}</style><style>.census-records-banner p{width:42%;max-width:520px}.census-record-desktop{left:40%;width:60%;object-fit:cover;object-position:center 12%;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 100%)}.census-records-banner:after{background:linear-gradient(90deg,rgba(12,40,31,.96),rgba(12,40,31,.85) 35%,rgba(12,40,31,.24) 65%,rgba(12,40,31,.08))}.census-records-page .census-intro .eyebrow{display:none}@media(max-width:650px){.census-records-banner p{width:100%}.census-records-banner:after{background:rgba(12,40,31,.7)}}</style></head>
+<body class="census-records-page">
+  <header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html">Where to Begin</a><a href="metis-resources.html" aria-current="page">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header><section class="census-records-banner"><img class="census-record-desktop" src="images/census-1911-unhighlighted.png" alt=""><div class="hr-wrap"><h1>Census Records</h1><p>Learn how census records can help you trace your Métis ancestors through time.</p><img class="census-record-mobile" src="images/census-1911-unhighlighted.png" alt="Page from the 1911 Census of Canada"></div></section><div class="hr-wrap"><p class="census-photo-credit">1911 Census of Canada, family research collection. Highlighting removed for display.</p></div>
 
   <main class="census-page">
     <section class="census-intro">
-      <p class="eyebrow">Métis Resources</p>
-      <h1>Census Records</h1>
+      
       <p>Census records are one of the first places I look when researching. You can find the family living together, their ages, where they were born, their religion, language, occupation and where they lived.</p>
       <p>Do not stop at the search result. Open the actual census image. That is where the good stuff is.</p>
     </section>
