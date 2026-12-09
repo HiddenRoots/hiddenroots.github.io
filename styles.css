@@ -664,3 +664,19 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
   .main-nav a:last-child { border-bottom: 0; }
   .portrait { width: 240px; height: 320px; }
 }
+
+/* Fine borders for small image cards, not banners or logos. */
+.hr-gallery-image,
+.service-directory-image {
+  border: 1px solid rgba(20, 63, 52, .45);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.service-package .service-package-photo img,
+.service-package figure img,
+.case-study-image img,
+.resource-site-preview img {
+  border: 1px solid rgba(20, 63, 52, .45);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
