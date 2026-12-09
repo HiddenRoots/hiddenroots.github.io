@@ -680,3 +680,26 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
   border-radius: 4px;
   box-sizing: border-box;
 }
+
+/* Center the research-guide invitations without changing their wording or colors. */
+body .census-section.census-save.organization-callout,
+body .census-section.military-help,
+body .census-section:has(> h2 + p + p + .census-links a[href="research-guides.html"]) {
+  text-align: center;
+}
+body .census-section.census-save.organization-callout > :is(h2,p),
+body .census-section.military-help > :is(h2,p),
+body .census-section:has(> h2 + p + p + .census-links a[href="research-guides.html"]) > :is(h2,p) {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+body .scrip-page .census-links:has(> a[href="research-guides.html"]),
+body.scrip-page .census-links:has(> a[href="research-guides.html"]) {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+body .census-section .census-links > a[href="research-guides.html"] {
+  text-align: center;
+}
