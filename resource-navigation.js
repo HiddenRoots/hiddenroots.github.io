@@ -29,7 +29,8 @@
   "metis-scrip.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
   "hbc-records.html":{intro:".census-intro",left:["beaver"],right:["beaver"],size:440,flowers:".census-section"},
   "passenger-lists.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
-  "research-services.html":{intro:".services-intro",left:["rabbit","moose"],right:["beaver"],size:570,animals:true,flowers:".service-directory"},
+  "research-services.html":{intro:".services-intro",left:[],right:[],size:570,flowers:".services-intro,.service-directory"},
+  "research-packages.html":{intro:".services-intro",left:[],right:[],flowers:".services-intro,.services-packages,.services-panel"},
   "presentations.html":{intro:".presentations-intro",left:["fiddle"],right:["fiddle"],size:630}
  };
  if(revised[page]){
@@ -67,8 +68,11 @@
      let w=p.home?Math.min(p.size,vw*.58):Math.min(p.size,vw*.42);
      if(p.animals&&name==="beaver")w*=.8;
      // Center in the white area; allow the illustration to extend underneath the adjacent content.
-     const x=(side==="left"?Math.max(w*.23,gap*.57):vw-Math.max(w*.23,gap*.57))-m.left;
-     const y=r.top-m.top+r.height*.42+(p.animals&&i===1?Math.max(160,w*.49):0);
+     const edgeOffset=page==="presentations.html"?35:0;
+     const x=(side==="left"?Math.max(w*.23,gap*.57)-edgeOffset:vw-Math.max(w*.23,gap*.57)+edgeOffset)-m.left;
+     let y=r.top-m.top+r.height*.42+(p.animals&&i===1?Math.max(160,w*.49):0);
+     if(page==="presentations.html")y+=55;
+     if(p.home&&name===cart){const banner=main.querySelector(".hr-hero");const limit=banner?banner.getBoundingClientRect().bottom-m.top:0;y=Math.max(y,limit+w*.55+12);}
      image(name,x,y,w,side==="left"?-8:9);
     });
    }
