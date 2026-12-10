@@ -1,1 +1,59 @@
 (()=>{const groups=[{name:"Métis Resources",path:"metis-resources.html",id:"hr-resource-menu",links:[["metis-resources.html","Explore All Resources"],["census-records.html","Census Records"],["red-river-ancestry.html","Red River Ancestry Records"],["mothers-of-resistance.html","Mothers of Resistance"],["metis-scrip.html","Métis Scrip Records"],["hbc-records.html","Hudson's Bay Company Records"],["military-records.html","Military Records"],["passenger-lists.html","Passenger Lists"],["research-ethics.html","Research Ethics and Respectful Practice"],["indigenous-case-studies.html","Indigenous Case Studies"]],dividers:["metis-resources.html","passenger-lists.html"]},{name:"Research Services",path:"research-services.html",id:"hr-services-menu",links:[["research-services.html","Explore Research Services"],["research-packages.html","Research Packages"],["research-guides.html","Research Guides"]],dividers:["research-services.html"]},{name:"About",path:"about.html",id:"hr-about-menu",links:[["about.html","About Me"],["privacy-policy.html","Privacy Policy"],["research-service-terms.html","Research Service Terms"],["digital-purchases.html","Digital Purchases & Refunds"]],dividers:["about.html"]}];const footer=document.querySelector("footer");if(footer&&!footer.querySelector(".hr-policy-links")){const links=document.createElement("nav");links.className="hr-policy-links";links.setAttribute("aria-label","Business policies");[["privacy-policy.html","Privacy Policy"],["research-service-terms.html","Research Service Terms"],["digital-purchases.html","Digital Purchases & Refunds"]].forEach(([href,label])=>{const a=document.createElement("a");a.href=href;a.textContent=label;links.append(a)});(footer.querySelector(".hr-wrap")||footer).append(links)}const nav=document.querySelector("header nav");if(!nav)return;const current=location.pathname.split("/").pop();const controls=[];for(const group of groups){const link=nav.querySelector('a[href="'+group.path+'"]');if(!link)continue;const wrap=document.createElement("div");wrap.className="hr-resource-dropdown";link.before(wrap);wrap.append(link);const btn=document.createElement("button");btn.type="button";btn.className="hr-dropdown-toggle";btn.textContent="▾";btn.setAttribute("aria-label","Expand "+group.name);btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",group.id);wrap.append(btn);const menu=document.createElement("div");menu.className="hr-dropdown-menu";menu.id=group.id;menu.hidden=true;group.links.forEach(([href,label])=>{const a=document.createElement("a");a.href=href;a.textContent=label;if(group.dividers.includes(href))a.className="hr-dropdown-divider";if(href===current)a.setAttribute("aria-current","page");menu.append(a)});wrap.append(menu);const set=open=>{if(open)controls.forEach(close=>{if(close!==set)close(false)});menu.hidden=!open;btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-label",(open?"Collapse":"Expand")+" "+group.name)};controls.push(set);btn.addEventListener("click",()=>set(menu.hidden));wrap.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")set(true)});wrap.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!wrap.contains(document.activeElement))set(false)});wrap.addEventListener("focusout",e=>{if(!wrap.contains(e.relatedTarget))set(false)});wrap.addEventListener("keydown",e=>{if(e.key==="Escape"){set(false);btn.focus()}});document.addEventListener("click",e=>{if(!wrap.contains(e.target))set(false)});}})();
+/* Page-specific artwork placement. Existing Where to Begin border is retained. */
+(()=>{
+ const page=location.pathname.split("/").pop()||"index.html";
+ const vine="floral",cart="red-river-cart";
+ const plans={
+  "index.html":{target:".hr-welcome",cap:900,left:[cart],right:["fiddle"],single:true},
+  "metis-resources.html":{cap:1320,left:[cart],right:[cart]},
+  "research-services.html":{cap:1320,left:["rabbit","moose"],right:["beaver"]},
+  "research-guides.html":{cap:1320,left:[vine],right:[vine]},
+  "presentations.html":{cap:1320,left:["fiddle"],right:["fiddle"]},
+  "about.html":{target:".about-content",cap:1120,left:[vine],right:[vine]},
+  "census-records.html":{cap:1320,left:[vine],right:[vine]},
+  "red-river-ancestry.html":{cap:1320,left:[cart],right:[cart]},
+  "mothers-of-resistance.html":{cap:1320,left:[vine],right:[vine]},
+  "metis-scrip.html":{cap:1320,left:[cart],right:[cart]},
+  "hbc-records.html":{cap:1320,left:["beaver"],right:["beaver"]},
+  "military-records.html":{cap:1320,left:[vine],right:[vine]},
+  "passenger-lists.html":{cap:1320,left:[cart],right:[cart]},
+  "research-ethics.html":{cap:1120,left:[vine],right:[vine]},
+  "indigenous-case-studies.html":{cap:1200,left:[vine],right:[vine]}
+ };
+ const plan=plans[page];if(!plan)return;
+ const target=document.querySelector(plan.target||"main");if(!target)return;
+ if(getComputedStyle(target).position==="static")target.classList.add("hr-art-anchor");
+ const rails=["left","right"].map(side=>{const el=document.createElement("div");el.className="hr-art-rail";el.setAttribute("aria-hidden","true");el.hidden=true;target.append(el);return{side,el}});
+ const imagePath=name=>"images/"+(name===vine?"imagesdot-art-floral-vine.png":"dot-art-"+name+".png");
+ let last="";
+ const layout=()=>{
+  const vw=document.documentElement.clientWidth,r=target.getBoundingClientRect();
+  const banner=Array.from(target.children).find(el=>el.matches("section[class*='banner'],.hr-hero"));
+  const start=banner?Math.max(0,banner.getBoundingClientRect().bottom-r.top):0;
+  const height=Math.max(0,target.clientHeight-start);
+  const center=r.left+r.width/2,contentWidth=Math.min(plan.cap,Math.max(0,r.width-((r.width>plan.cap)?0:0)));
+  const safeLeft=center-contentWidth/2,safeRight=center+contentWidth/2;
+  const key=[vw,Math.round(r.left),Math.round(r.width),Math.round(start),Math.round(height)].join(":");if(key===last)return;last=key;
+  for(const {side,el} of rails){
+   const available=side==="left"?safeLeft:vw-safeRight;
+   const width=Math.min(260,Math.max(0,available-12));
+   el.hidden=vw<1100||width<65||height<100;if(el.hidden)continue;
+   el.style.top=start+"px";el.style.height=height+"px";el.style.width=width+"px";
+   el.style.left=(side==="left"?safeLeft-width-6-r.left:safeRight+6-r.left)+"px";
+   el.replaceChildren();
+   const names=plan[side],floral=names.length===1&&names[0]===vine;
+   const tileHeight=floral?width*3:Math.max(130,width*1.1);
+   const count=floral?Math.ceil(height/tileHeight):plan.single?1:Math.max(names.length,Math.min(8,Math.floor(height/(tileHeight*1.9))));
+   el.style.justifyContent=floral?"flex-start":"space-around";
+   for(let i=0;i<count;i++){
+    const name=names[i%names.length],tile=document.createElement("div"),img=document.createElement("img");
+    tile.className="hr-art-tile";tile.style.height=tileHeight+"px";tile.style.setProperty("--art-width",(name===vine?width*3:width*.92)+"px");
+    const angle=name===vine?(side==="left"?90:-90):name==="fiddle"?(side==="left"?-12:12):((i+(side==="right"?1:0))%3===0?-8:(i%3===1?7:0));
+    tile.style.setProperty("--art-angle",angle+"deg");img.src=imagePath(name);img.alt="";img.decoding="async";tile.append(img);el.append(tile);
+   }
+  }
+ };
+ layout();window.addEventListener("resize",layout,{passive:true});window.addEventListener("load",layout,{once:true});
+ if("ResizeObserver" in window)new ResizeObserver(layout).observe(target);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+})();
