@@ -4,19 +4,19 @@
  const page=location.pathname.split("/").pop()||"index.html";
  const vine="floral",cart="red-river-cart";
  const plans={
-  "index.html":{target:".hr-welcome",cap:900,left:[cart],right:["fiddle"],single:true},
-  "metis-resources.html":{cap:1320,left:[cart],right:[cart]},
-  "research-services.html":{cap:1320,left:["rabbit","moose"],right:["beaver"]},
+  "index.html":{target:".hr-welcome",cap:900,left:[cart],right:["fiddle"],single:true,large:true},
+  "metis-resources.html":{cap:1320,left:[cart],right:[],large:true,single:true},
+  "research-services.html":{cap:1320,left:["rabbit","moose"],right:["beaver"],large:true,counts:[2,1]},
   "research-guides.html":{cap:1320,left:[vine],right:[vine]},
-  "presentations.html":{cap:1320,left:["fiddle"],right:["fiddle"]},
+  "presentations.html":{cap:1320,left:["fiddle"],right:["fiddle"],large:true,single:true},
   "about.html":{target:".about-content",cap:1120,left:[vine],right:[vine]},
   "census-records.html":{cap:1320,left:[vine],right:[vine]},
-  "red-river-ancestry.html":{cap:1320,left:[cart],right:[cart]},
+  "red-river-ancestry.html":{cap:1320,left:[cart],right:[],large:true,single:true},
   "mothers-of-resistance.html":{cap:1320,left:[vine],right:[vine]},
-  "metis-scrip.html":{cap:1320,left:[cart],right:[cart]},
-  "hbc-records.html":{cap:1320,left:["beaver"],right:["beaver"]},
+  "metis-scrip.html":{cap:1320,left:[cart],right:[cart],large:true,counts:[2,1]},
+  "hbc-records.html":{cap:1320,left:["beaver"],right:[],large:true,single:true},
   "military-records.html":{cap:1320,left:[vine],right:[vine]},
-  "passenger-lists.html":{cap:1320,left:[cart],right:[cart]},
+  "passenger-lists.html":{cap:1320,left:[],right:[cart],large:true,single:true},
   "research-ethics.html":{cap:1120,left:[vine],right:[vine]},
   "indigenous-case-studies.html":{cap:1200,left:[vine],right:[vine]}
  };
@@ -25,6 +25,15 @@
  if(getComputedStyle(target).position==="static")target.classList.add("hr-art-anchor");
  const rails=["left","right"].map(side=>{const el=document.createElement("div");el.className="hr-art-rail";el.setAttribute("aria-hidden","true");el.hidden=true;target.append(el);return{side,el}});
  const imagePath=name=>"images/"+(name===vine?"imagesdot-art-floral-vine.png":"dot-art-"+name+".png");
+ if(plan.large){
+  target.style.isolation="isolate";
+  for(const child of Array.from(target.children)){
+   if(child.classList.contains("hr-art-rail"))continue;
+   if(child.matches("section,.hr-wrap,.policy-related,.resource-sequence")){if(getComputedStyle(child).position==="static")child.style.position="relative";child.style.zIndex="1";}
+  }
+  for(const {el} of rails){el.style.zIndex="0";el.style.mixBlendMode="normal";}
+ }
+
  let last="";
  const layout=()=>{
   const vw=document.documentElement.clientWidth,r=target.getBoundingClientRect();
@@ -36,12 +45,35 @@
   const key=[vw,Math.round(r.left),Math.round(r.width),Math.round(start),Math.round(height)].join(":");if(key===last)return;last=key;
   for(const {side,el} of rails){
    const available=side==="left"?safeLeft:vw-safeRight;
+   const names=plan[side];
+   if(plan.large){
+    const width=Math.min(540,Math.max(340,vw*.30));
+    el.hidden=vw<1100||!names.length||height<100;
+    if(el.hidden)continue;
+    const sideIndex=side==="left"?0:1;
+    const count=plan.counts?plan.counts[sideIndex]:1;
+    const artWidth=Math.min(width*.98,Math.max(330,height*1.15/count));
+    const tileHeight=Math.min(height/count,artWidth*.82);
+    const inward=Math.min(width*.54,Math.max(100,width-available+12));
+    const edge=side==="left"?Math.max(0,safeLeft-width+inward):Math.min(vw-width,safeRight-inward);
+    el.style.top=start+"px";el.style.height=height+"px";el.style.width=width+"px";el.style.left=(edge-r.left)+"px";
+    el.style.justifyContent=count===1?"center":"space-around";
+    el.replaceChildren();
+    for(let i=0;i<count;i++){
+     const name=names[i%names.length],tile=document.createElement("div"),img=document.createElement("img");
+     tile.className="hr-art-tile";tile.style.height=tileHeight+"px";
+     tile.style.setProperty("--art-width",artWidth+"px");
+     tile.style.setProperty("--art-angle",(name==="fiddle"?(side==="left"?-12:12):(i%2===0?-7:8))+"deg");
+     img.src=imagePath(name);img.alt="";img.decoding="async";tile.append(img);el.append(tile);
+    }
+    continue;
+   }
    const width=Math.min(260,Math.max(0,available-12));
    el.hidden=vw<1100||width<65||height<100;if(el.hidden)continue;
    el.style.top=start+"px";el.style.height=height+"px";el.style.width=width+"px";
    el.style.left=(side==="left"?safeLeft-width-6-r.left:safeRight+6-r.left)+"px";
    el.replaceChildren();
-   const names=plan[side],floral=names.length===1&&names[0]===vine;
+   const floral=names.length===1&&names[0]===vine;
    const tileHeight=floral?width*3:Math.max(130,width*1.1);
    const count=floral?Math.ceil(height/tileHeight):plan.single?1:Math.max(names.length,Math.min(8,Math.floor(height/(tileHeight*1.9))));
    el.style.justifyContent=floral?"flex-start":"space-around";
