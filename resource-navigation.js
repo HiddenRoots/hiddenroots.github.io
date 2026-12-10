@@ -20,11 +20,81 @@
   "research-ethics.html":{cap:1120,left:[vine],right:[vine]},
   "indigenous-case-studies.html":{cap:1200,left:[vine],right:[vine]}
  };
+
+ // Revised, individually anchored artwork for the eight requested pages.
+ const revised={
+  "index.html":{intro:".hr-welcome",left:[cart],right:["fiddle"],size:1020,home:true},
+  "metis-resources.html":{intro:".resource-intro",left:[cart],right:[cart],size:440,flowers:".resource-directory"},
+  "red-river-ancestry.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
+  "metis-scrip.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
+  "hbc-records.html":{intro:".census-intro",left:["beaver"],right:["beaver"],size:440,flowers:".census-section"},
+  "passenger-lists.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
+  "research-services.html":{intro:".services-intro",left:["rabbit","moose"],right:["beaver"],size:570,animals:true,flowers:".service-directory"},
+  "presentations.html":{intro:".presentations-intro",left:["fiddle"],right:["fiddle"],size:630}
+ };
+ if(revised[page]){
+  const p=revised[page],main=document.querySelector("main"),intro=main?.querySelector(p.intro);
+  if(!main||!intro)return;
+  if(getComputedStyle(main).position==="static")main.style.position="relative";
+  main.style.isolation="isolate";
+  const layer=document.createElement("div");
+  layer.setAttribute("aria-hidden","true");
+  layer.style.cssText="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.15";
+  for(const child of Array.from(main.children)){
+   if(getComputedStyle(child).position==="static")child.style.position="relative";
+   // Preserve existing banner and section styles, putting content above decoration.
+   if(getComputedStyle(child).zIndex==="auto")child.style.zIndex="1";
+  }
+  main.prepend(layer);
+  const src=n=>"images/"+(n===vine?"imagesdot-art-floral-vine.png":n===cart?"dot-art-red-river-cart-v2.png":"dot-art-"+n+".png");
+  let lastKey="";
+  function draw(){
+   const vw=document.documentElement.clientWidth,m=main.getBoundingClientRect(),r=intro.getBoundingClientRect();
+   const sections=p.flowers?Array.from(main.querySelectorAll(p.flowers)):[];
+   const fs=sections[0]?.getBoundingClientRect(),fe=sections.at(-1)?.getBoundingClientRect();
+   const key=[vw,m.width,m.height,r.left,r.top-m.top,r.height,fs?.top-m.top,fe?.bottom-m.top].map(x=>Math.round(x||0)).join(":");
+   if(key===lastKey)return;lastKey=key;layer.replaceChildren();layer.hidden=vw<1100;if(layer.hidden)return;
+   const image=(name,x,y,w,angle)=>{
+    const img=document.createElement("img");img.src=src(name);img.alt="";img.decoding="async";
+    img.style.cssText="position:absolute;display:block;width:"+w+"px;height:auto;max-width:none;max-height:none;left:"+x+"px;top:"+y+"px;transform:translate(-50%,-50%) rotate("+angle+"deg);border:0;border-radius:0;box-shadow:none;margin:0;padding:0;mix-blend-mode:multiply";
+    layer.append(img);
+   };
+   const leftGap=r.left,rightGap=vw-r.right;
+   for(const side of ["left","right"]){
+    const gap=side==="left"?leftGap:rightGap;
+    const names=p[side];
+    names.forEach((name,i)=>{
+     let w=p.home?Math.min(p.size,vw*.58):Math.min(p.size,vw*.42);
+     if(p.animals&&name==="beaver")w*=.8;
+     // Center in the white area; allow the illustration to extend underneath the adjacent content.
+     const x=(side==="left"?Math.max(w*.23,gap*.57):vw-Math.max(w*.23,gap*.57))-m.left;
+     const y=r.top-m.top+r.height*.42+(p.animals&&i===1?Math.max(160,w*.49):0);
+     image(name,x,y,w,side==="left"?-8:9);
+    });
+   }
+   if(fs&&fe){
+    // Extend the floral rails from the first named section to the last, repeating as necessary.
+    const edgeL=fs.left,edgeR=vw-fs.right;
+    const start=fs.top-m.top,end=fe.bottom-m.top;
+    for(const side of ["left","right"]){
+     const gap=side==="left"?edgeL:edgeR;
+     const railWidth=Math.min(235,Math.max(105,gap+35));
+     const tile=Math.min(800,railWidth*3);
+     const x=(side==="left"?Math.max(railWidth*.35,gap*.5):vw-Math.max(railWidth*.35,gap*.5))-m.left;
+     for(let y=start+tile/2;y<end+tile/2;y+=tile)image(vine,x,y,tile,side==="left"?90:-90);
+    }
+   }
+  }
+  draw();window.addEventListener("resize",draw,{passive:true});window.addEventListener("load",draw,{once:true});
+  if("ResizeObserver"in window){const ro=new ResizeObserver(draw);ro.observe(main);ro.observe(intro);}
+  if(document.fonts?.ready)document.fonts.ready.then(draw);
+  return;
+ }
  const plan=plans[page];if(!plan)return;
  const target=document.querySelector(plan.target||"main");if(!target)return;
  if(getComputedStyle(target).position==="static")target.classList.add("hr-art-anchor");
  const rails=["left","right"].map(side=>{const el=document.createElement("div");el.className="hr-art-rail";el.setAttribute("aria-hidden","true");el.hidden=true;target.append(el);return{side,el}});
- const imagePath=name=>"images/"+(name===vine?"imagesdot-art-floral-vine.png":"dot-art-"+name+".png");
+ const imagePath=name=>"images/"+(name===vine?"imagesdot-art-floral-vine.png":name===cart?"dot-art-red-river-cart-v2.png":"dot-art-"+name+".png");
  if(plan.large){
   target.style.isolation="isolate";
   for(const child of Array.from(target.children)){
