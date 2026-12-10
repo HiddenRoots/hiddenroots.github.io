@@ -6,7 +6,8 @@
  const plans={
   "index.html":{target:".hr-welcome",cap:900,left:[cart],right:["fiddle"],single:true,large:true},
   "metis-resources.html":{cap:1320,left:[cart],right:[],large:true,single:true},
-  "research-services.html":{cap:1320,left:["rabbit","moose"],right:["beaver"],large:true,counts:[2,1]},
+  "research-services.html":{cap:1320,left:[vine],right:[vine]},
+  "research-packages.html":{cap:1320,left:[vine],right:[vine]},
   "research-guides.html":{cap:1320,left:[vine],right:[vine]},
   "presentations.html":{cap:1320,left:["fiddle"],right:["fiddle"],large:true,single:true},
   "about.html":{target:".about-content",cap:1120,left:[vine],right:[vine]},
@@ -23,14 +24,12 @@
 
  // Revised, individually anchored artwork for the eight requested pages.
  const revised={
-  "index.html":{intro:".hr-welcome",left:[cart],right:["fiddle"],size:1020,home:true},
+  "index.html":{intro:".hr-welcome",left:[cart],right:["fiddle"],size:620,home:true},
   "metis-resources.html":{intro:".resource-intro",left:[cart],right:[cart],size:440,flowers:".resource-directory"},
   "red-river-ancestry.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
   "metis-scrip.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
   "hbc-records.html":{intro:".census-intro",left:["beaver"],right:["beaver"],size:440,flowers:".census-section"},
   "passenger-lists.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
-  "research-services.html":{intro:".services-intro",left:[],right:[],size:570,flowers:".services-intro,.service-directory"},
-  "research-packages.html":{intro:".services-intro",left:[],right:[],flowers:".services-intro,.services-packages,.services-panel"},
   "presentations.html":{intro:".presentations-intro",left:["fiddle"],right:["fiddle"],size:630}
  };
  if(revised[page]){
@@ -65,14 +64,14 @@
     const gap=side==="left"?leftGap:rightGap;
     const names=p[side];
     names.forEach((name,i)=>{
-     let w=p.home?Math.min(p.size,vw*.58):Math.min(p.size,vw*.42);
+     let w=p.home?Math.min(p.size,vw*.36,Math.max(300,gap*1.55)):Math.min(p.size,vw*.42);
      if(p.animals&&name==="beaver")w*=.8;
      // Center in the white area; allow the illustration to extend underneath the adjacent content.
      const edgeOffset=page==="presentations.html"?35:0;
-     const x=(side==="left"?Math.max(w*.23,gap*.57)-edgeOffset:vw-Math.max(w*.23,gap*.57)+edgeOffset)-m.left;
+     const x=(p.home?(side==="left"?gap/2:vw-gap/2):(side==="left"?Math.max(w*.23,gap*.57)-edgeOffset:vw-Math.max(w*.23,gap*.57)+edgeOffset))-m.left;
      let y=r.top-m.top+r.height*.42+(p.animals&&i===1?Math.max(160,w*.49):0);
      if(page==="presentations.html")y+=55;
-     if(p.home&&name===cart){const banner=main.querySelector(".hr-hero");const limit=banner?banner.getBoundingClientRect().bottom-m.top:0;y=Math.max(y,limit+w*.55+12);}
+     if(p.home)y=r.top-m.top+r.height/2;
      image(name,x,y,w,side==="left"?-8:9);
     });
    }
