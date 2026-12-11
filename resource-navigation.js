@@ -24,12 +24,12 @@
 
  // Revised, individually anchored artwork for the eight requested pages.
  const revised={
-  "index.html":{intro:".hr-welcome",left:["fiddle"],right:["fiddle"],size:620,home:true},
+  "index.html":{intro:".hr-welcome",left:["fiddle"],right:["fiddle"],size:540,home:true},
   "metis-resources.html":{intro:".resource-intro",left:["fiddle"],right:["fiddle"],size:560,flowers:".resource-directory"},
-  "red-river-ancestry.html":{intro:".census-intro",left:[vl],right:[vr],size:440,flowers:".census-section"},
+  "red-river-ancestry.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
   "metis-scrip.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
-  "hbc-records.html":{intro:".census-intro",left:[horizontal],right:[horizontal],size:440,flowers:".census-section"},
-  "passenger-lists.html":{intro:".census-intro",left:[vr],right:[vl],size:440,flowers:".census-section"},
+  "hbc-records.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
+  "passenger-lists.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
   "presentations.html":{intro:".presentations-intro",left:["fiddle"],right:["fiddle"],size:630}
  };
  if(revised[page]){
@@ -64,7 +64,7 @@
     const gap=side==="left"?leftGap:rightGap;
     const names=p[side];
     names.forEach((name,i)=>{
-     let w=p.home?Math.min(p.size,vw*.36,Math.max(300,gap*1.55)):Math.min(p.size,vw*.42);
+     let w=p.home?Math.min(p.size,vw*.32,Math.max(265,gap*1.36)):Math.min(p.size,vw*.42);
      if(name!=="fiddle")w=Math.min(w,Math.max(160,gap*1.12),name===horizontal?420:330);
      // Center in the white area; allow the illustration to extend underneath the adjacent content.
      const edgeOffset=page==="presentations.html"?35:0;
