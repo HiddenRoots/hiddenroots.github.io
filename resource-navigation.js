@@ -24,7 +24,7 @@
 
  // Revised, individually anchored artwork for the eight requested pages.
  const revised={
-  "index.html":{intro:".hr-welcome",left:[cl],right:["fiddle"],size:620,home:true},
+  "index.html":{intro:".hr-welcome",left:["fiddle"],right:["fiddle"],size:620,home:true},
   "metis-resources.html":{intro:".resource-intro",left:["fiddle"],right:["fiddle"],size:560,flowers:".resource-directory"},
   "red-river-ancestry.html":{intro:".census-intro",left:[vl],right:[vr],size:440,flowers:".census-section"},
   "metis-scrip.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
@@ -46,7 +46,7 @@
    if(getComputedStyle(child).zIndex==="auto")child.style.zIndex="1";
   }
   main.prepend(layer);
-  const src=n=>"images/"+(n===vine?"imagesdot-art-floral-vine.png":"dot-art-"+n+".png");
+  const src=n=>"images/"+(n===vine?"imagesdot-art-floral-vine.png":"dot-art-"+n+".png")+(n.startsWith("floral-")?"?v=20261210-2":"");
   let lastKey="";
   function draw(){
    const vw=document.documentElement.clientWidth,m=main.getBoundingClientRect(),r=intro.getBoundingClientRect();
