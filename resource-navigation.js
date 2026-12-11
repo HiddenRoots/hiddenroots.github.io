@@ -72,7 +72,21 @@
      let y=r.top-m.top+r.height*.42+(p.animals&&i===1?Math.max(160,w*.49):0);
      if(page==="presentations.html")y+=55;
      if(p.home)y=r.top-m.top+r.height/2;
-     image(name,x,y,w,name==="fiddle"?(side==="left"?-8:9):name===horizontal?(side==="left"?90:-90):0);
+     const angle=name==="fiddle"?(side==="left"?-8:9):name===horizontal?(side==="left"?90:-90):0;
+     image(name,x,y,w,angle);
+     if(["index.html","red-river-ancestry.html","passenger-lists.html"].includes(page)){
+      const img=layer.lastElementChild;
+      const banner=document.querySelector(page==="index.html"?".hr-hero":page==="red-river-ancestry.html"?".red-river-banner":".passenger-banner");
+      const keepBelowBanner=()=>{
+       if(!img.isConnected||!banner||!img.naturalWidth)return;
+       const rad=angle*Math.PI/180;
+       const half=(w*Math.abs(Math.sin(rad))+w*img.naturalHeight/img.naturalWidth*Math.abs(Math.cos(rad)))/2;
+       const minY=banner.getBoundingClientRect().bottom-main.getBoundingClientRect().top+half+10;
+       img.style.top=Math.max(y,minY)+"px";
+      };
+      img.addEventListener("load",keepBelowBanner,{once:true});
+      if(img.complete)keepBelowBanner();
+     }
     });
    }
    if(fs&&fe){
