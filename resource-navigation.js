@@ -2,34 +2,34 @@
 /* Page-specific artwork placement. Existing Where to Begin border is retained. */
 (()=>{
  const page=location.pathname.split("/").pop()||"index.html";
- const vine="floral",cart="red-river-cart";
+ const vine="floral",vl="floral-vertical-left",vr="floral-vertical-right",cl="floral-corner-left",cr="floral-corner-right",horizontal="floral-horizontal";
  const plans={
-  "index.html":{target:".hr-welcome",cap:900,left:[cart],right:["fiddle"],single:true,large:true},
-  "metis-resources.html":{cap:1320,left:[cart],right:[],large:true,single:true},
+  
+  
   "research-services.html":{cap:1320,left:[vine],right:[vine]},
   "research-packages.html":{cap:1320,left:[vine],right:[vine]},
   "research-guides.html":{cap:1320,left:[vine],right:[vine]},
   "presentations.html":{cap:1320,left:["fiddle"],right:["fiddle"],large:true,single:true},
   "about.html":{target:".about-content",cap:1120,left:[vine],right:[vine]},
   "census-records.html":{cap:1320,left:[vine],right:[vine]},
-  "red-river-ancestry.html":{cap:1320,left:[cart],right:[],large:true,single:true},
+  
   "mothers-of-resistance.html":{cap:1320,left:[vine],right:[vine]},
-  "metis-scrip.html":{cap:1320,left:[cart],right:[cart],large:true,counts:[2,1]},
-  "hbc-records.html":{cap:1320,left:["beaver"],right:[],large:true,single:true},
+  
+  
   "military-records.html":{cap:1320,left:[vine],right:[vine]},
-  "passenger-lists.html":{cap:1320,left:[],right:[cart],large:true,single:true},
+  
   "research-ethics.html":{cap:1120,left:[vine],right:[vine]},
   "indigenous-case-studies.html":{cap:1200,left:[vine],right:[vine]}
  };
 
  // Revised, individually anchored artwork for the eight requested pages.
  const revised={
-  "index.html":{intro:".hr-welcome",left:[cart],right:["fiddle"],size:620,home:true},
-  "metis-resources.html":{intro:".resource-intro",left:[cart],right:[cart],size:560,flowers:".resource-directory"},
-  "red-river-ancestry.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
-  "metis-scrip.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
-  "hbc-records.html":{intro:".census-intro",left:["beaver"],right:["beaver"],size:440,flowers:".census-section"},
-  "passenger-lists.html":{intro:".census-intro",left:[cart],right:[cart],size:440,flowers:".census-section"},
+  "index.html":{intro:".hr-welcome",left:[cl],right:["fiddle"],size:620,home:true},
+  "metis-resources.html":{intro:".resource-intro",left:["fiddle"],right:["fiddle"],size:560,flowers:".resource-directory"},
+  "red-river-ancestry.html":{intro:".census-intro",left:[vl],right:[vr],size:440,flowers:".census-section"},
+  "metis-scrip.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
+  "hbc-records.html":{intro:".census-intro",left:[horizontal],right:[horizontal],size:440,flowers:".census-section"},
+  "passenger-lists.html":{intro:".census-intro",left:[vr],right:[vl],size:440,flowers:".census-section"},
   "presentations.html":{intro:".presentations-intro",left:["fiddle"],right:["fiddle"],size:630}
  };
  if(revised[page]){
@@ -46,7 +46,7 @@
    if(getComputedStyle(child).zIndex==="auto")child.style.zIndex="1";
   }
   main.prepend(layer);
-  const src=n=>"images/"+(n===vine?"imagesdot-art-floral-vine.png":n===cart?"dot-art-red-river-cart-v2.png":"dot-art-"+n+".png");
+  const src=n=>"images/"+(n===vine?"imagesdot-art-floral-vine.png":"dot-art-"+n+".png");
   let lastKey="";
   function draw(){
    const vw=document.documentElement.clientWidth,m=main.getBoundingClientRect(),r=intro.getBoundingClientRect();
@@ -65,14 +65,14 @@
     const names=p[side];
     names.forEach((name,i)=>{
      let w=p.home?Math.min(p.size,vw*.36,Math.max(300,gap*1.55)):Math.min(p.size,vw*.42);
-     if(p.animals&&name==="beaver")w*=.8;
+     if(name!=="fiddle")w=Math.min(w,Math.max(160,gap*1.12),name===horizontal?420:330);
      // Center in the white area; allow the illustration to extend underneath the adjacent content.
      const edgeOffset=page==="presentations.html"?35:0;
      const x=(p.home?(side==="left"?gap/2:vw-gap/2):(side==="left"?Math.max(w*.23,gap*.57)-edgeOffset:vw-Math.max(w*.23,gap*.57)+edgeOffset))-m.left;
      let y=r.top-m.top+r.height*.42+(p.animals&&i===1?Math.max(160,w*.49):0);
      if(page==="presentations.html")y+=55;
      if(p.home)y=r.top-m.top+r.height/2;
-     image(name,x,y,w,side==="left"?-8:9);
+     image(name,x,y,w,name==="fiddle"?(side==="left"?-8:9):name===horizontal?(side==="left"?90:-90):0);
     });
    }
    if(fs&&fe){
@@ -97,7 +97,7 @@
  const target=document.querySelector(plan.target||"main");if(!target)return;
  if(getComputedStyle(target).position==="static")target.classList.add("hr-art-anchor");
  const rails=["left","right"].map(side=>{const el=document.createElement("div");el.className="hr-art-rail";el.setAttribute("aria-hidden","true");el.hidden=true;target.append(el);return{side,el}});
- const imagePath=name=>"images/"+(name===vine?"imagesdot-art-floral-vine.png":name===cart?"dot-art-red-river-cart-v2.png":"dot-art-"+name+".png");
+ const imagePath=name=>"images/"+(name===vine?"imagesdot-art-floral-vine.png":"dot-art-"+name+".png");
  if(plan.large){
   target.style.isolation="isolate";
   for(const child of Array.from(target.children)){
