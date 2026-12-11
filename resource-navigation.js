@@ -82,7 +82,30 @@
        const rad=angle*Math.PI/180;
        const half=(w*Math.abs(Math.sin(rad))+w*img.naturalHeight/img.naturalWidth*Math.abs(Math.cos(rad)))/2;
        const minY=banner.getBoundingClientRect().bottom-main.getBoundingClientRect().top+half+10;
-       img.style.top=Math.max(y,minY)+"px";
+       const floralPage=page==="red-river-ancestry.html"||page==="passenger-lists.html";
+       img.style.top=Math.max(y,minY,floralPage?half+10:0)+"px";
+       if(floralPage){
+        // Keep the entire floral within the decorative layer and the introductory white margin.
+        const bounds=layer.getBoundingClientRect();
+        const introBounds=intro.getBoundingClientRect();
+        const left=side==="left";
+        const gap=left?introBounds.left-bounds.left:bounds.right-introBounds.right;
+        const fittedWidth=Math.min(w,Math.max(1,gap-20));
+        img.style.width=fittedWidth+"px";
+        img.style.left=(left?gap/2:bounds.width-gap/2)+"px";
+        const fittedHalf=fittedWidth*img.naturalHeight/img.naturalWidth/2;
+        img.style.top=Math.max(y,fittedHalf+10,banner.getBoundingClientRect().bottom-bounds.top+fittedHalf+10)+"px";
+        // Avoid hiding the lower flower behind the first opaque resource panel.
+        const first=main.querySelector(".census-section");
+        if(first){
+         const bottom=first.getBoundingClientRect().top-bounds.top-8;
+         const maxWidth=Math.max(1,(bottom-10)*img.naturalWidth/img.naturalHeight);
+         const finalWidth=Math.min(fittedWidth,maxWidth);
+         const finalHalf=finalWidth*img.naturalHeight/img.naturalWidth/2;
+         img.style.width=finalWidth+"px";
+         img.style.top=Math.max(finalHalf+10,Math.min(parseFloat(img.style.top),bottom-finalHalf))+"px";
+        }
+       }
       };
       img.addEventListener("load",keepBelowBanner,{once:true});
       if(img.complete)keepBelowBanner();
