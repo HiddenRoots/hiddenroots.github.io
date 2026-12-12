@@ -60,58 +60,48 @@
     layer.append(img);
    };
    const leftGap=r.left,rightGap=vw-r.right;
+   const pair=[];
+   const banner=document.querySelector("main .hr-hero,section[class*='banner']");
+   const bounds=layer.getBoundingClientRect();
+   const floor=Math.max(10,banner?banner.getBoundingClientRect().bottom-bounds.top+10:10);
+   const fitted= [ "red-river-ancestry.html","passenger-lists.html","hbc-records.html" ].includes(page);
+   const alignPair=()=>{
+    if(pair.length!==p.left.length+p.right.length||pair.some(a=>!a.img.isConnected||!a.img.naturalWidth))return;
+    const measured=pair.map(a=>{
+     const ratio=a.img.naturalHeight/a.img.naturalWidth,rad=a.angle*Math.PI/180;
+     let w=a.w;
+     if(fitted){
+      const gap=a.side==="left"?r.left-bounds.left:bounds.right-r.right;
+      w=Math.min(w,Math.max(1,gap-20));
+      if(fs)w=Math.min(w,Math.max(1,(fs.top-bounds.top-8-floor)/ratio));
+      a.img.style.left=(a.side==="left"?gap/2:bounds.width-gap/2)+"px";
+     }
+     a.img.style.width=w+"px";
+     const half=w*(Math.abs(Math.sin(rad))+ratio*Math.abs(Math.cos(rad)))/2;
+     return {...a,half};
+    });
+    let top=Math.max(floor,Math.min(...measured.map(a=>a.y-a.half)));
+    if(fitted&&fs)top=Math.max(floor,Math.min(top,fs.top-bounds.top-8-2*Math.max(...measured.map(a=>a.half))));
+    for(const a of measured)a.img.style.top=(top+a.half)+"px";
+   };
    for(const side of ["left","right"]){
     const gap=side==="left"?leftGap:rightGap;
-    const names=p[side];
-    names.forEach((name,i)=>{
+    p[side].forEach(name=>{
      let w=p.home?Math.min(p.size,vw*.32,Math.max(265,gap*1.36)):Math.min(p.size,vw*.42);
      if(name!=="fiddle")w=Math.min(w,Math.max(160,gap*1.12),name===horizontal?420:330);
-     // Center in the white area; allow the illustration to extend underneath the adjacent content.
      const edgeOffset=page==="presentations.html"?35:0;
      const x=(p.home?(side==="left"?gap/2:vw-gap/2):(side==="left"?Math.max(w*.23,gap*.57)-edgeOffset:vw-Math.max(w*.23,gap*.57)+edgeOffset))-m.left;
-     let y=r.top-m.top+r.height*.42+(p.animals&&i===1?Math.max(160,w*.49):0);
+     let y=r.top-m.top+r.height*.42;
      if(page==="presentations.html")y+=55;
      if(p.home)y=r.top-m.top+r.height/2;
      const angle=name==="fiddle"?(side==="left"?-8:9):name===horizontal?(side==="left"?90:-90):0;
      image(name,x,y,w,angle);
-     if(["index.html","red-river-ancestry.html","passenger-lists.html","hbc-records.html"].includes(page)){
-      const img=layer.lastElementChild;
-      const banner=document.querySelector(page==="index.html"?".hr-hero":page==="red-river-ancestry.html"?".red-river-banner":page==="hbc-records.html"?".hbc-banner":".passenger-banner");
-      const keepBelowBanner=()=>{
-       if(!img.isConnected||!banner||!img.naturalWidth)return;
-       const rad=angle*Math.PI/180;
-       const half=(w*Math.abs(Math.sin(rad))+w*img.naturalHeight/img.naturalWidth*Math.abs(Math.cos(rad)))/2;
-       const minY=banner.getBoundingClientRect().bottom-main.getBoundingClientRect().top+half+10;
-       const floralPage=page==="red-river-ancestry.html"||page==="passenger-lists.html"||page==="hbc-records.html";
-       img.style.top=Math.max(y,minY,floralPage?half+10:0)+"px";
-       if(floralPage){
-        // Keep the entire floral within the decorative layer and the introductory white margin.
-        const bounds=layer.getBoundingClientRect();
-        const introBounds=intro.getBoundingClientRect();
-        const left=side==="left";
-        const gap=left?introBounds.left-bounds.left:bounds.right-introBounds.right;
-        const fittedWidth=Math.min(w,Math.max(1,gap-20));
-        img.style.width=fittedWidth+"px";
-        img.style.left=(left?gap/2:bounds.width-gap/2)+"px";
-        const fittedHalf=fittedWidth*img.naturalHeight/img.naturalWidth/2;
-        img.style.top=Math.max(y,fittedHalf+10,banner.getBoundingClientRect().bottom-bounds.top+fittedHalf+10)+"px";
-        // Avoid hiding the lower flower behind the first opaque resource panel.
-        const first=main.querySelector(".census-section");
-        if(first){
-         const bottom=first.getBoundingClientRect().top-bounds.top-8;
-         const maxWidth=Math.max(1,(bottom-10)*img.naturalWidth/img.naturalHeight);
-         const finalWidth=Math.min(fittedWidth,maxWidth);
-         const finalHalf=finalWidth*img.naturalHeight/img.naturalWidth/2;
-         img.style.width=finalWidth+"px";
-         img.style.top=Math.max(finalHalf+10,Math.min(parseFloat(img.style.top),bottom-finalHalf))+"px";
-        }
-       }
-      };
-      img.addEventListener("load",keepBelowBanner,{once:true});
-      if(img.complete)keepBelowBanner();
-     }
+     const img=layer.lastElementChild;
+     pair.push({img,w,y,angle,side});
+     img.addEventListener("load",alignPair,{once:true});
     });
    }
+   alignPair();
    if(fs&&fe){
     // Extend the floral rails from the first named section to the last, repeating as necessary.
     const edgeL=fs.left,edgeR=vw-fs.right;
