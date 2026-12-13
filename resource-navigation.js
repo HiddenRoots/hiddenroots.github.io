@@ -18,6 +18,11 @@
   const length=Math.min(preferred,(room-(count-1)*gap)/count);
   return {count,length,width:length/ratio,gap,total:count*length+(count-1)*gap};
  };
+ // Keep all decorative artwork clear of the navigation and contact sections.
+ const safeBottom=rect=>{
+  const stops=[...document.querySelectorAll(".resource-sequence,.hr-contact,footer")].map(el=>el.getBoundingClientRect().top).filter(y=>y>=rect.top);
+  return Math.max(0,Math.min(rect.height,...stops.map(y=>y-rect.top))-24);
+ };
  const plans={
   
   
@@ -67,8 +72,9 @@
    const vw=document.documentElement.clientWidth,m=main.getBoundingClientRect(),r=intro.getBoundingClientRect();
    const sections=p.flowers?Array.from(main.querySelectorAll(p.flowers)):[];
    const fs=sections[0]?.getBoundingClientRect(),fe=sections.at(-1)?.getBoundingClientRect();
-   const key=[vw,m.width,m.height,r.left,r.top-m.top,r.height,fs?.top-m.top,fe?.bottom-m.top].map(x=>Math.round(x||0)).join(":");
-   if(key===lastKey)return;lastKey=key;layer.replaceChildren();layer.hidden=vw<1100;if(layer.hidden)return;
+   const limit=safeBottom(m);
+   const key=[vw,m.width,m.height,limit,r.left,r.top-m.top,r.height,fs?.top-m.top,fe?.bottom-m.top].map(x=>Math.round(x||0)).join(":");
+   if(key===lastKey)return;lastKey=key;layer.replaceChildren();layer.hidden=vw<1100||limit<100;layer.style.bottom="auto";layer.style.height=limit+"px";if(layer.hidden)return;
    const image=(name,x,y,w,angle)=>{
     const img=document.createElement("img");img.src=src(name);img.alt="";img.decoding="async";
     img.style.cssText="position:absolute;display:block;width:"+w+"px;height:auto;max-width:none;max-height:none;left:"+x+"px;top:"+y+"px;transform:translate(-50%,-50%) rotate("+angle+"deg);border:0;border-radius:0;box-shadow:none;margin:0;padding:0;mix-blend-mode:multiply";
@@ -91,6 +97,8 @@
       if(fs)w=Math.min(w,Math.max(1,(fs.top-bounds.top-8-floor)/ratio));
       a.img.style.left=(a.side==="left"?gap/2:bounds.width-gap/2)+"px";
      }
+     const verticalFactor=Math.abs(Math.sin(rad))+ratio*Math.abs(Math.cos(rad));
+     w=Math.min(w,Math.max(0,limit-floor)/verticalFactor);
      a.img.style.width=w+"px";
      const half=w*(Math.abs(Math.sin(rad))+ratio*Math.abs(Math.cos(rad)))/2;
      // Align actual coloured artwork, not the unequal white padding in the PNGs.
@@ -115,7 +123,12 @@
     });
     let top=Math.max(floor,Math.min(...measured.map(a=>a.y+a.inkTop)));
     if(fitted&&fs)top=Math.max(floor,Math.min(top,fs.top-bounds.top-8-2*Math.max(...measured.map(a=>a.half))));
-    for(const a of measured)a.img.style.top=(top-a.inkTop)+"px";
+    // Align visible tops while fitting the complete image rectangles inside the safe zone.
+    const earliest=Math.max(...measured.map(a=>floor+a.half+a.inkTop));
+    const latest=Math.min(...measured.map(a=>limit-a.half+a.inkTop));
+    if(latest<earliest){for(const a of measured){a.img.style.top=((floor+limit)/2)+"px";a.img.style.visibility=limit>floor?"visible":"hidden";}return;}
+    top=Math.max(earliest,Math.min(top,latest));
+    for(const a of measured){a.img.style.top=(top-a.inkTop)+"px";a.img.style.visibility="visible";}
    };
    for(const side of ["left","right"]){
     const gap=side==="left"?leftGap:rightGap;
@@ -130,6 +143,7 @@
      const angle=name==="fiddle"?(side==="left"?-8:9):name===horizontal?(side==="left"?90:-90):0;
      image(name,x,y,w,angle);
      const img=layer.lastElementChild;
+     img.style.visibility="hidden";
      pair.push({img,w,y,angle,side});
      img.addEventListener("load",alignPair,{once:true});
     });
@@ -138,7 +152,7 @@
    if(fs&&fe){
     // Fit complete, centered vines within the available margins and section height.
     const edgeL=fs.left,edgeR=vw-fs.right;
-    const start=Math.max(0,fs.top-m.top),end=Math.min(m.height,fe.bottom-m.top);
+    const start=Math.max(0,fs.top-m.top),end=Math.min(limit,fe.bottom-m.top);
     const drawKey=key;
     withVineRatio(ratio=>{
      if(lastKey!==drawKey||!layer.isConnected)return;
@@ -176,7 +190,7 @@
   const vw=document.documentElement.clientWidth,r=target.getBoundingClientRect();
   const banner=Array.from(target.children).find(el=>el.matches("section[class*='banner'],.hr-hero"));
   const start=banner?Math.max(0,banner.getBoundingClientRect().bottom-r.top):0;
-  const height=Math.max(0,target.clientHeight-start);
+  const height=Math.max(0,Math.min(target.clientHeight,safeBottom(r))-start);
   const center=r.left+r.width/2,contentWidth=Math.min(plan.cap,Math.max(0,r.width-((r.width>plan.cap)?0:0)));
   const safeLeft=center-contentWidth/2,safeRight=center+contentWidth/2;
   const key=[vw,Math.round(r.left),Math.round(r.width),Math.round(start),Math.round(height)].join(":");if(key===last)return;last=key;
