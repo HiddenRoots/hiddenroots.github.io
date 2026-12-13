@@ -54,15 +54,18 @@ document.addEventListener("DOMContentLoaded",()=>{
   const w=rails[0].getBoundingClientRect().width;
   if(w<=0)return;
   const a=area.getBoundingClientRect(),p=panel.getBoundingClientRect();
-  const length=w*asset.naturalWidth/asset.naturalHeight;
-  const count=Math.floor(p.height/length);
+  const count=2;
+  const gap=16;
+  const length=Math.min(w*asset.naturalWidth/asset.naturalHeight,(p.height-gap)/count);
+  const vineWidth=length*asset.naturalHeight/asset.naturalWidth;
+  const total=count*length+gap;
   for(const rail of rails){
    rail.style.visibility=count?"visible":"hidden";
-   rail.style.top=(p.top-a.top+(p.height-count*length)/2)+"px";
-   rail.style.height=(count*length)+"px";
-   rail.style.setProperty("--vine-width",w+"px");
+   rail.style.top=(p.top-a.top+(p.height-total)/2)+"px";
+   rail.style.height=total+"px";
+   rail.style.setProperty("--vine-width",vineWidth+"px");
    const images=[];
-   for(let i=0;i<count;i++){const img=document.createElement("img");img.src=source;img.alt="";img.style.width=length+"px";img.style.height=w+"px";img.style.top=(i*length)+"px";img.style.left="0";images.push(img);}
+   for(let i=0;i<count;i++){const img=document.createElement("img");img.src=source;img.alt="";img.style.width=length+"px";img.style.height=vineWidth+"px";img.style.top=(i*(length+gap))+"px";img.style.left=((w-vineWidth)/2)+"px";images.push(img);}
    rail.replaceChildren(...images);
   }
  }
