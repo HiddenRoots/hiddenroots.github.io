@@ -14,3 +14,9 @@ body nav.resource-sequence{box-sizing:border-box;background:#dfe8df;border-top:1
 body nav.resource-sequence a{color:#143f34}
 body nav.resource-sequence .resource-return{color:#9c4327}
 @media(max-width:650px){body nav.resource-sequence{padding:18px 16px}}
+
+/* Match the approved terracotta Keeping Your Records Organized box on every page. */
+body .census-section.census-save.organization-callout,body.hr-home .hr-next-pair .hr-next.hr-organize{background:#f0ded2;border:1px solid #bc5633;border-radius:6px;color:#26332e;text-align:center}
+body .census-section.census-save.organization-callout h2,body.hr-home .hr-next-pair .hr-next.hr-organize h2{color:#9c4327}
+body .census-section.census-save.organization-callout p,body.hr-home .hr-next-pair .hr-next.hr-organize p{color:#26332e}
+body .census-section.census-save.organization-callout .organization-button,body.hr-home .hr-next-pair .hr-next.hr-organize .hr-btn{background:#bc5633;color:#fff;border:1px solid #bc5633;border-radius:4px}
