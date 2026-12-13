@@ -78,11 +78,29 @@
      }
      a.img.style.width=w+"px";
      const half=w*(Math.abs(Math.sin(rad))+ratio*Math.abs(Math.cos(rad)))/2;
-     return {...a,half};
+     // Align actual coloured artwork, not the unequal white padding in the PNGs.
+     let inkTop=-half;
+     try{
+      const canvas=document.createElement("canvas"),scale=Math.min(1,600/a.img.naturalWidth,600/a.img.naturalHeight);
+      canvas.width=Math.max(1,Math.round(a.img.naturalWidth*scale));
+      canvas.height=Math.max(1,Math.round(a.img.naturalHeight*scale));
+      const ctx=canvas.getContext("2d",{willReadFrequently:true});
+      ctx.drawImage(a.img,0,0,canvas.width,canvas.height);
+      const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+      let min=Infinity;
+      for(let py=0;py<canvas.height;py++)for(let px=0;px<canvas.width;px++){
+       const k=(py*canvas.width+px)*4;
+       if(data[k+3]<40||Math.min(data[k],data[k+1],data[k+2])>225)continue;
+       const dx=(px/canvas.width-.5)*w,dy=(py/canvas.height-.5)*w*ratio;
+       min=Math.min(min,dx*Math.sin(rad)+dy*Math.cos(rad));
+      }
+      if(Number.isFinite(min))inkTop=min;
+     }catch(e){}
+     return {...a,half,inkTop};
     });
-    let top=Math.max(floor,Math.min(...measured.map(a=>a.y-a.half)));
+    let top=Math.max(floor,Math.min(...measured.map(a=>a.y+a.inkTop)));
     if(fitted&&fs)top=Math.max(floor,Math.min(top,fs.top-bounds.top-8-2*Math.max(...measured.map(a=>a.half))));
-    for(const a of measured)a.img.style.top=(top+a.half)+"px";
+    for(const a of measured)a.img.style.top=(top-a.inkTop)+"px";
    };
    for(const side of ["left","right"]){
     const gap=side==="left"?leftGap:rightGap;
