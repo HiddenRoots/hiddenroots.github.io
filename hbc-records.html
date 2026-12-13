@@ -32,7 +32,39 @@ body .organization-callout p a{color:#143f34;text-decoration:underline;text-unde
 .organization-actions{text-align:center;margin:24px 0 0}
 body .organization-callout .organization-button{display:inline-block;background:#bc5633;color:#fff;border:1px solid #bc5633;border-radius:4px;padding:13px 22px;font-weight:600;text-decoration:none;text-align:center;box-sizing:border-box;max-width:100%}
 body .organization-callout .organization-button:hover,body .organization-callout .organization-button:focus-visible{background:#984326;color:#fff}
-</style><style>.resource-sequence{margin:28px 0 0;border-top:1px solid #143f34;padding:20px 0;text-align:center}.resource-sequence-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.resource-sequence a{color:#143f34;text-decoration:none;overflow-wrap:break-word}.resource-sequence a:hover{text-decoration:underline}.resource-sequence-row span{display:block;font-size:.85rem}.resource-prev{text-align:left}.resource-next{text-align:right}.resource-sequence .resource-return{display:inline-block;color:#bc5633;font-weight:700;margin-top:18px}</style></head>
+</style><style>.resource-sequence{margin:28px 0 0;border-top:1px solid #143f34;padding:20px 0;text-align:center}.resource-sequence-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.resource-sequence a{color:#143f34;text-decoration:none;overflow-wrap:break-word}.resource-sequence a:hover{text-decoration:underline}.resource-sequence-row span{display:block;font-size:.85rem}.resource-prev{text-align:left}.resource-next{text-align:right}.resource-sequence .resource-return{display:inline-block;color:#bc5633;font-weight:700;margin-top:18px}</style><style>/* Compact research index, matching Where to Begin. */
+body main.census-page{padding-top:18px}
+body main.census-page>.census-intro{margin-bottom:16px}
+body main.census-page>.hr-research-index{box-sizing:border-box;width:min(calc(100% - 64px),1120px);margin:0 auto 16px;padding:12px;background:#f3ede2;border:1px solid #d7d1c4;border-radius:6px}
+.hr-research-index .hr-index-nav{display:none}
+.hr-research-index.hr-index-ready{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);gap:12px}
+.hr-research-index.hr-index-ready .hr-index-nav{display:flex;flex-direction:column;gap:3px;align-self:start}
+.hr-research-index .hr-index-button{display:flex;align-items:center;gap:9px;width:100%;margin:0;padding:6px 9px;border:1px solid transparent;border-radius:4px;background:transparent;color:#26332e;text-align:left;font:inherit;font-size:.95rem;line-height:1.25;cursor:pointer}
+.hr-research-index .hr-index-button[aria-selected="true"]{background:#143f34;color:#fff}
+.hr-research-index .hr-index-button:hover:not([aria-selected="true"]){background:#e7dfd2}
+.hr-research-index .hr-index-button:focus-visible{outline:3px solid #bc5633;outline-offset:2px}
+.hr-research-index .hr-index-number{display:grid;place-items:center;flex:0 0 25px;height:25px;background:#143f34;color:white;border-radius:50%;font-weight:700}
+.hr-research-index .hr-index-button[aria-selected="true"] .hr-index-number{background:white;color:#143f34}
+.hr-research-index .hr-index-panels{min-width:0}
+.hr-research-index.hr-index-ready .hr-index-panels{display:grid;background:#fcfaf5;border:1px solid #d7d1c4;border-radius:4px}
+body main.census-page .hr-research-index .census-section{width:100%;max-width:none;margin:0;padding:18px 22px;background:transparent;border:0;box-shadow:none;border-radius:0;min-width:0;text-align:left}
+.hr-research-index.hr-index-ready .census-section{grid-area:1/1;visibility:hidden;pointer-events:none}
+.hr-research-index.hr-index-ready .census-section.is-active{visibility:visible;pointer-events:auto}
+body main.census-page .hr-research-index .census-section h2{font-size:1.85rem;line-height:1.15;margin:0 0 10px;color:#bc5633;text-align:left}
+body main.census-page .hr-research-index .census-section p{line-height:1.45;margin:0 0 10px;text-align:left}
+body main.census-page .hr-research-index .census-list{column-gap:24px;margin:8px 0 12px;padding-left:22px}
+body main.census-page .hr-research-index .census-list li{margin-bottom:4px}
+body main.census-page .hr-research-index .census-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:none;margin:10px 0 0}
+body main.census-page .hr-research-index .census-link-card{padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+body main.census-page .hr-research-index .census-link-card strong{font-size:1rem}
+body main.census-page .hr-research-index .census-link-card span{font-size:.85rem;line-height:1.35}
+body main.census-page>.organization-callout{width:min(calc(100% - 64px),1120px);max-width:1120px;padding:15px 18px;margin:0 auto 16px}
+body main.census-page>.organization-callout h2{font-size:1.65rem;line-height:1.15;margin:0 0 8px}
+body main.census-page>.organization-callout p{margin:0 auto 8px;line-height:1.4}
+body main.census-page>.organization-callout .organization-button{padding:8px 14px}
+body main.census-page>nav.resource-sequence{margin-top:0}
+@media(max-width:760px){body main.census-page>.hr-research-index,body main.census-page>.organization-callout{width:calc(100% - 32px)}.hr-research-index.hr-index-ready{grid-template-columns:1fr}body main.census-page .hr-research-index .census-section{padding:16px}body main.census-page .hr-research-index .census-links{grid-template-columns:1fr}body main.census-page .hr-research-index .census-list{columns:1}}
+</style></head>
 <body class="hbc-page">
   <header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html">Where to Begin</a><a href="metis-resources.html" aria-current="page">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header><section class="hbc-banner"><img class="hbc-photo-desktop" src="images/hbc-blanket-final.png" alt=""><div class="hr-wrap"><h1>Hudson's Bay Company Records</h1><p>Explore fur trade records and follow your ancestors through their working lives.</p><img class="hbc-photo-mobile" src="images/hbc-blanket-final.png" alt="Hudson's Bay Company blanket from my personal collection"></div></section><div class="hr-wrap"><p class="hbc-photo-credit">Hudson's Bay Company blanket from my personal collection.</p></div>
 
@@ -43,7 +75,7 @@ body .organization-callout .organization-button:hover,body .organization-callout
       <p>The archives include records connected to both the Hudson's Bay Company and the North West Company. My favourite place to begin is the biographical sheets. They are simple to search and can quickly give you names, dates, jobs, locations and clues that lead to more records.</p>
     </section>
 
-    <section class="census-section">
+    <div class="hr-research-index" aria-label="Research topics"><div class="hr-index-nav" aria-label="Research topics"><button type="button" class="hr-index-button" id="resource-tab-1" aria-controls="resource-panel-1"><span class="hr-index-number">1</span><span>Hudson's Bay Company Biographical Sheets</span></button><button type="button" class="hr-index-button" id="resource-tab-2" aria-controls="resource-panel-2"><span class="hr-index-number">2</span><span>Hudson's Bay Company Archives</span></button></div><div class="hr-index-panels"><section class="census-section" id="resource-panel-1" aria-labelledby="resource-tab-1">
       <h2>Hudson's Bay Company Biographical Sheets</h2>
       <p>The biographical sheets bring together details about people who worked for the Hudson's Bay Company or the North West Company. Not every employee has a sheet, but the ones that are there can hold names, dates, jobs, locations and references to other records.</p>
       <div class="census-links">
@@ -53,8 +85,7 @@ body .organization-callout .organization-button:hover,body .organization-callout
         </a>
       </div>
     </section>
-
-    <section class="census-section">
+<section class="census-section" id="resource-panel-2" aria-labelledby="resource-tab-2">
       <h2>Hudson's Bay Company Archives</h2>
       <p>The main archives has name indexes, servants' contracts, fur trade post maps, ship histories, Red River baptism, marriage and burial extracts, and thousands of digitized records from before 1870. It is very detailed, well organized and easy to explore.</p>
       <div class="census-links">
@@ -63,9 +94,8 @@ body .organization-callout .organization-button:hover,body .organization-callout
           <span>Explore the full collection.</span>
         </a>
       </div>
-    </section>
-
-    <section class="census-section census-save organization-callout"><h2>Keeping Your Records Organized</h2><p>Found some records? Where are you going to put them?</p><p>Come along with me and I'll show you how I keep my own family history organized.</p><div class="organization-actions"><a class="organization-button" href="research-guides.html">Organize Your Family History</a></div></section>
+    </section></div></div>
+<section class="census-section census-save organization-callout"><h2>Keeping Your Records Organized</h2><p>Found some records? Where are you going to put them?</p><p>Come along with me and I'll show you how I keep my own family history organized.</p><div class="organization-actions"><a class="organization-button" href="research-guides.html">Organize Your Family History</a></div></section>
   <nav class="resource-sequence" aria-label="Resource navigation"><div class="resource-sequence-row"><a class="resource-prev" href="metis-scrip.html"><span>← Previous resource</span><strong>Métis Scrip Records</strong></a><a class="resource-next" href="military-records.html"><span>Next resource →</span><strong>Military Records</strong></a></div><a class="resource-return" href="metis-resources.html">Return to Métis Resources</a></nav></main><section class="hr-contact"><h2>Get in Touch</h2><p>Whether your roots lead you to the banks of the Red River or somewhere beyond, I'm always happy to hear from you.</p><a class="hr-btn" href="mailto:hiddenroots.juanitajordan@gmail.com">Contact Hidden Roots</a></section>
 
   <footer class="site-footer">
@@ -74,5 +104,31 @@ body .organization-callout .organization-button:hover,body .organization-callout
     <p>Where the Red River Flows <span aria-hidden="true">|</span> Grande Prairie, Alberta</p>
     
   </footer>
-</body>
+<script>
+(()=>{
+ const guide=document.querySelector(".hr-research-index");
+ if(!guide)return;
+ const nav=guide.querySelector(".hr-index-nav"),tabs=[...nav.querySelectorAll("button")],panels=[...guide.querySelectorAll(".hr-index-panels>.census-section")];
+ if(!tabs.length||tabs.length!==panels.length)return;
+ nav.setAttribute("role","tablist");nav.setAttribute("aria-orientation","vertical");
+ function select(n,focus=false){
+  tabs.forEach((tab,i)=>{tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(i===n));tab.tabIndex=i===n?0:-1;});
+  panels.forEach((panel,i)=>{panel.setAttribute("role","tabpanel");panel.classList.toggle("is-active",i===n);panel.inert=i!==n;panel.setAttribute("aria-hidden",String(i!==n));});
+  if(focus)tabs[n].focus();
+ }
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener("click",()=>select(i));
+  tab.addEventListener("keydown",e=>{
+   let next=i;
+   if(e.key==="ArrowDown"||e.key==="ArrowRight")next=(i+1)%tabs.length;
+   else if(e.key==="ArrowUp"||e.key==="ArrowLeft")next=(i+tabs.length-1)%tabs.length;
+   else if(e.key==="Home")next=0;
+   else if(e.key==="End")next=tabs.length-1;
+   else return;
+   e.preventDefault();select(next,true);
+  });
+ });
+ select(0);guide.classList.add("hr-index-ready");
+})();
+</script></body>
 </html>
