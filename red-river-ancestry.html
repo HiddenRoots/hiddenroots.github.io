@@ -45,12 +45,26 @@ body main .hr-org-invitation .organization-actions{margin:0;padding:0}
 body main .hr-org-invitation.hr-org-invitation :is(.organization-button,.hr-btn){display:inline-block;margin:0;padding:10px 16px;background:#bc5633;color:#fff;border:1px solid #bc5633;border-radius:4px;text-align:center;font-weight:600;text-decoration:none}
 body main .hr-org-invitation.hr-org-invitation :is(.organization-button,.hr-btn):hover{background:#984326;border-color:#984326}
 @media(max-width:760px){body main .hr-org-invitation.hr-org-invitation{width:calc(100% - 32px);grid-template-columns:1fr;gap:10px;padding:20px 8px}body main .hr-org-invitation .organization-actions{justify-self:start}}
+</style><style>
+/* Side-by-side featured resource. Scoped to the introduction and website preview. */
+body main.census-page>.hr-featured-resource{box-sizing:border-box;width:min(calc(100% - 64px),1120px);margin:0 auto 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+body main.census-page>.hr-featured-resource>.census-intro{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;min-width:0;text-align:left}
+body main.census-page>.hr-featured-resource>.census-intro p{text-align:left;margin:0 0 14px;line-height:1.6}
+body main.census-page>.hr-featured-resource>.census-intro p:last-child{margin-bottom:0}
+body main.census-page>.hr-featured-resource>.census-section{box-sizing:border-box;width:100%;max-width:none;min-width:0;margin:0;padding:16px;background:#f3ede2;border:1px solid #d7d1c4;border-radius:6px;box-shadow:none}
+body main.census-page .hr-featured-resource .resource-site-preview{width:100%;max-width:none;margin:0 auto;text-align:center}
+body main.census-page .hr-featured-resource .resource-site-preview a{display:inline-block;max-width:100%}
+body main.census-page .hr-featured-resource .resource-site-preview img{display:block;width:100%;max-width:100%;height:auto;max-height:320px;object-fit:contain;margin:auto}
+body main.census-page .hr-featured-resource .resource-site-preview figcaption{margin:8px 0 0;font-size:.85rem;line-height:1.35}
+body main.census-page .hr-featured-resource .census-links{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:none;margin:12px 0 0}
+body main.census-page .hr-featured-resource .census-link-card{padding:12px 16px;min-width:0;text-align:center;align-items:center}
+@media(max-width:760px){body main.census-page>.hr-featured-resource{width:calc(100% - 32px);grid-template-columns:minmax(0,1fr);gap:16px}}
 </style></head>
 <body class="red-river-page">
   <header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html">Where to Begin</a><a href="metis-resources.html" aria-current="page">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header><section class="red-river-banner"><img class="red-river-desktop" src="images/red-river-sash-final.png?v=17fabad" alt=""><div class="hr-wrap"><h1>Red River Ancestry Records</h1><p>Explore the families, stories and connections that can help you trace your Métis ancestors.</p><img class="red-river-mobile" src="images/red-river-sash-final.png?v=17fabad" alt="Red River banner image"></div></section><div class="hr-wrap"><p class="red-river-photo-credit">Métis sash from my personal collection.</p></div>
 
   <main class="census-page">
-    <section class="census-intro">
+    <div class="hr-featured-resource"><section class="census-intro">
       
       <p>Red River Ancestry is one of those hidden-gem websites that I mentioned. Gary Still was a self-taught Manitoba genealogist who spent almost fifty years gathering information about Métis families, Red River settlers, fur traders and their descendants. He created Red River Ancestry to share that work with other families. Gary passed on in 2018, but his son Christian continues to keep the website available.</p>
       <p>Search the index for a family name, then follow the links through the family pages. You may find names, dates, marriages, children, locations, family connections and stories that give you new places to look.</p>
@@ -69,7 +83,7 @@ body main .hr-org-invitation.hr-org-invitation :is(.organization-button,.hr-btn)
           <span>Open the ancestry index in a new tab.</span>
         </a>
       </div>
-    </section>
+    </section></div>
     <section class="hr-org-invitation"><div class="hr-org-copy"><h2>Keeping Your Records Organized</h2><p>Found some records? Where are you going to put them?</p><p>Come along with me and I'll show you how I keep my own family history organized.</p></div><div class="organization-actions"><a class="organization-button" href="research-guides.html">Organize Your Family History</a></div></section>
 
   <nav class="resource-sequence" aria-label="Resource navigation"><div class="resource-sequence-row"><a class="resource-prev" href="census-records.html"><span>← Previous resource</span><strong>Census Records</strong></a><a class="resource-next" href="mothers-of-resistance.html"><span>Next resource →</span><strong>Mothers of Resistance</strong></a></div><a class="resource-return" href="metis-resources.html">Return to Métis Resources</a></nav></main><section class="hr-contact"><h2>Get in Touch</h2><p>Whether your roots lead you to the banks of the Red River or somewhere beyond, I'm always happy to hear from you.</p><a class="hr-btn" href="mailto:hiddenroots.juanitajordan@gmail.com">Contact Hidden Roots</a></section>
