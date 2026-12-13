@@ -32,7 +32,40 @@ body .organization-callout p a{color:#143f34;text-decoration:underline;text-unde
 .organization-actions{text-align:center;margin:24px 0 0}
 body .organization-callout .organization-button{display:inline-block;background:#bc5633;color:#fff;border:1px solid #bc5633;border-radius:4px;padding:13px 22px;font-weight:600;text-decoration:none;text-align:center;box-sizing:border-box;max-width:100%}
 body .organization-callout .organization-button:hover,body .organization-callout .organization-button:focus-visible{background:#984326;color:#fff}
-</style><style>.resource-sequence{margin:28px 0 0;border-top:1px solid #143f34;padding:20px 0;text-align:center}.resource-sequence-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.resource-sequence a{color:#143f34;text-decoration:none;overflow-wrap:break-word}.resource-sequence a:hover{text-decoration:underline}.resource-sequence-row span{display:block;font-size:.85rem}.resource-prev{text-align:left}.resource-next{text-align:right}.resource-sequence .resource-return{display:inline-block;color:#bc5633;font-weight:700;margin-top:18px}</style></head>
+</style><style>.resource-sequence{margin:28px 0 0;border-top:1px solid #143f34;padding:20px 0;text-align:center}.resource-sequence-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.resource-sequence a{color:#143f34;text-decoration:none;overflow-wrap:break-word}.resource-sequence a:hover{text-decoration:underline}.resource-sequence-row span{display:block;font-size:.85rem}.resource-prev{text-align:left}.resource-next{text-align:right}.resource-sequence .resource-return{display:inline-block;color:#bc5633;font-weight:700;margin-top:18px}</style><style>
+/* Compact research index, matching Where to Begin. */
+body main.census-page{padding-top:18px}
+body main.census-page>.census-intro{margin-bottom:16px}
+body main.census-page>.hr-research-index{box-sizing:border-box;width:min(calc(100% - 64px),1120px);margin:0 auto 16px;padding:12px;background:#f3ede2;border:1px solid #d7d1c4;border-radius:6px}
+.hr-research-index .hr-index-nav{display:none}
+.hr-research-index.hr-index-ready{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);gap:12px}
+.hr-research-index.hr-index-ready .hr-index-nav{display:flex;flex-direction:column;gap:3px;align-self:start}
+.hr-research-index .hr-index-button{display:flex;align-items:center;gap:9px;width:100%;margin:0;padding:6px 9px;border:1px solid transparent;border-radius:4px;background:transparent;color:#26332e;text-align:left;font:inherit;font-size:.95rem;line-height:1.25;cursor:pointer}
+.hr-research-index .hr-index-button[aria-selected="true"]{background:#143f34;color:#fff}
+.hr-research-index .hr-index-button:hover:not([aria-selected="true"]){background:#e7dfd2}
+.hr-research-index .hr-index-button:focus-visible{outline:3px solid #bc5633;outline-offset:2px}
+.hr-research-index .hr-index-number{display:grid;place-items:center;flex:0 0 25px;height:25px;background:#143f34;color:white;border-radius:50%;font-weight:700}
+.hr-research-index .hr-index-button[aria-selected="true"] .hr-index-number{background:white;color:#143f34}
+.hr-research-index .hr-index-panels{min-width:0}
+.hr-research-index.hr-index-ready .hr-index-panels{display:grid;background:#fcfaf5;border:1px solid #d7d1c4;border-radius:4px}
+body main.census-page .hr-research-index .census-section{width:100%;max-width:none;margin:0;padding:18px 22px;background:transparent;border:0;box-shadow:none;border-radius:0;min-width:0;text-align:left}
+.hr-research-index.hr-index-ready .census-section{grid-area:1/1;visibility:hidden;pointer-events:none}
+.hr-research-index.hr-index-ready .census-section.is-active{visibility:visible;pointer-events:auto}
+body main.census-page .hr-research-index .census-section h2{font-size:1.85rem;line-height:1.15;margin:0 0 10px;color:#bc5633;text-align:left}
+body main.census-page .hr-research-index .census-section p{line-height:1.45;margin:0 0 10px;text-align:left}
+body main.census-page .hr-research-index .census-list{column-gap:24px;margin:8px 0 12px;padding-left:22px}
+body main.census-page .hr-research-index .census-list li{margin-bottom:4px}
+body main.census-page .hr-research-index .census-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:none;margin:10px 0 0}
+body main.census-page .hr-research-index .census-link-card{padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+body main.census-page .hr-research-index .census-link-card strong{font-size:1rem}
+body main.census-page .hr-research-index .census-link-card span{font-size:.85rem;line-height:1.35}
+body main.census-page>.organization-callout{width:min(calc(100% - 64px),1120px);max-width:1120px;padding:15px 18px;margin:0 auto 16px}
+body main.census-page>.organization-callout h2{font-size:1.65rem;line-height:1.15;margin:0 0 8px}
+body main.census-page>.organization-callout p{margin:0 auto 8px;line-height:1.4}
+body main.census-page>.organization-callout .organization-button{padding:8px 14px}
+body main.census-page>nav.resource-sequence{margin-top:0}
+@media(max-width:760px){body main.census-page>.hr-research-index,body main.census-page>.organization-callout{width:calc(100% - 32px)}.hr-research-index.hr-index-ready{grid-template-columns:1fr}body main.census-page .hr-research-index .census-section{padding:16px}body main.census-page .hr-research-index .census-links{grid-template-columns:1fr}body main.census-page .hr-research-index .census-list{columns:1}}
+</style></head>
 <body class="scrip-page">
   <header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html">Where to Begin</a><a href="metis-resources.html" aria-current="page">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header><section class="scrip-banner"><img class="scrip-photo-desktop" src="images/metis-scrip-banner.png" alt=""><div class="hr-wrap"><h1>Métis Scrip Records</h1><p>Explore the records that tell the stories of Métis families and their connections to the land.</p><img class="scrip-photo-mobile" src="images/metis-scrip-banner.png" alt="Historical Métis scrip document from my personal collection"></div></section><div class="hr-wrap"><p class="scrip-photo-credit">Métis scrip belonging to my 3× great-grandmother, from my personal collection.</p></div>
 
@@ -43,32 +76,28 @@ body .organization-callout .organization-button:hover,body .organization-callout
       <p>Her file is a reminder that scrip records are not just certificates and land amounts. They hold pieces of our ancestors' lives. Sometimes they show us the choices placed in front of them, the pressure they were living under and what happened to something that should have helped their family.</p>
     </section>
 
-    <section class="census-section">
+    <div class="hr-research-index" aria-label="Research topics"><div class="hr-index-nav" aria-label="Research topics"><button type="button" class="hr-index-button" id="resource-tab-1" aria-controls="resource-panel-1"><span class="hr-index-number">1</span><span>What Was Métis Scrip?</span></button><button type="button" class="hr-index-button" id="resource-tab-2" aria-controls="resource-panel-2"><span class="hr-index-number">2</span><span>How Did Someone Receive Scrip?</span></button><button type="button" class="hr-index-button" id="resource-tab-3" aria-controls="resource-panel-3"><span class="hr-index-number">3</span><span>What If They Did Not Apply?</span></button><button type="button" class="hr-index-button" id="resource-tab-4" aria-controls="resource-panel-4"><span class="hr-index-number">4</span><span>What If a Family Kept Their Scrip?</span></button><button type="button" class="hr-index-button" id="resource-tab-5" aria-controls="resource-panel-5"><span class="hr-index-number">5</span><span>Where to Search</span></button><button type="button" class="hr-index-button" id="resource-tab-6" aria-controls="resource-panel-6"><span class="hr-index-number">6</span><span>Understanding the Scrip Records</span></button><button type="button" class="hr-index-button" id="resource-tab-7" aria-controls="resource-panel-7"><span class="hr-index-number">7</span><span>How to Use the Search</span></button><button type="button" class="hr-index-button" id="resource-tab-8" aria-controls="resource-panel-8"><span class="hr-index-number">8</span><span>Need a Little Help?</span></button><button type="button" class="hr-index-button" id="resource-tab-9" aria-controls="resource-panel-9"><span class="hr-index-number">9</span><span>A Little More Reading</span></button></div><div class="hr-index-panels"><section class="census-section" id="resource-panel-1" aria-labelledby="resource-tab-1">
       <h2>What Was Métis Scrip?</h2>
       <p>The Métis scrip system began in Manitoba in 1870 and later spread west through a series of commissions. The last major scrip commission took place in 1921, although certificates and government paperwork continued into the 1920s.</p>
       <p>Canada introduced scrip as settlement moved west and the government wanted Métis claims to the land dealt with. Instead of recognizing a shared Métis land base, the government handled people one at a time. Métis people were offered individual certificates that could eventually be exchanged for land or money.</p>
     </section>
-
-    <section class="census-section">
+<section class="census-section" id="resource-panel-2" aria-labelledby="resource-tab-2">
       <h2>How Did Someone Receive Scrip?</h2>
       <p>Getting scrip was not as simple as being handed a certificate. A person usually had to appear before a commission, answer questions about themselves and their family, make a sworn statement and sometimes bring witnesses to confirm who they were. If the claim was approved, they received a certificate showing what they were entitled to.</p>
       <p>That certificate still had to be exchanged for the actual scrip and then redeemed. Speculators were often nearby, ready to offer cash to people who needed money right away.</p>
       <p>Canada treated an approved scrip claim as settling that person's Métis land rights. However, the paperwork did not always clearly explain what accepting scrip meant or what the person was giving up. Some people may have understood the full meaning of it. Others may only have understood that they were being offered land or money.</p>
     </section>
-
-    <section class="census-section">
+<section class="census-section" id="resource-panel-3" aria-labelledby="resource-tab-3">
       <h2>What If They Did Not Apply?</h2>
       <p>A person who did not apply received no land or money through scrip, while the government continued surveying the West and opening the land to settlers. In some places, people were asked to choose between taking treaty or applying for scrip. Others ended up with neither.</p>
     </section>
-
-    <section class="census-section">
+<section class="census-section" id="resource-panel-4" aria-labelledby="resource-tab-4">
       <h2>What If a Family Kept Their Scrip?</h2>
       <p>Even families who kept their scrip were not guaranteed a secure home. Some used it to establish farms and homesteads that remained in their families. Others later lost their land through taxes, debt, poor harvests and hard times.</p>
       <p>Some certificates were never redeemed because deadlines were missed, applications were rejected or the available land was too far from home.</p>
       
     </section>
-
-    <section class="census-section">
+<section class="census-section" id="resource-panel-5" aria-labelledby="resource-tab-5">
       <h2>Where to Search</h2>
       <p>Library and Archives Canada has a guide that explains how to search for Métis scrip records and how to use the results.</p>
       <div class="census-links">
@@ -78,18 +107,15 @@ body .organization-callout .organization-button:hover,body .organization-callout
         </a>
       </div>
     </section>
-
-    
-
-    <section class="census-section"><h2>Understanding the Scrip Records</h2><p>As you explore your ancestor's scrip records, you may come across a few different types of documents.</p><ul class="census-list"><li><strong>Affidavits:</strong> Sworn statements made in support of a person's scrip claim. These can contain names, family relationships, birthplaces and other personal details.</li><li><strong>Scrip Certificates:</strong> Documents showing a person's entitlement to scrip.</li><li><strong>Money Scrip Notes:</strong> Notes issued in specific dollar amounts that could be redeemed according to the rules of the scrip program.</li><li><strong>Receipts:</strong> Documents acknowledging the receipt or transfer of scrip, which may help us understand what happened to it afterward.</li></ul></section>
-<section class="census-section"><h2>How to Use the Search</h2><p>Start with the name you know, but try different spellings too. Open every image in the file because useful details may be several pages in.</p></section>
-<section class="census-section" style="background:#f6f3e9">
+<section class="census-section" id="resource-panel-6" aria-labelledby="resource-tab-6"><h2>Understanding the Scrip Records</h2><p>As you explore your ancestor's scrip records, you may come across a few different types of documents.</p><ul class="census-list"><li><strong>Affidavits:</strong> Sworn statements made in support of a person's scrip claim. These can contain names, family relationships, birthplaces and other personal details.</li><li><strong>Scrip Certificates:</strong> Documents showing a person's entitlement to scrip.</li><li><strong>Money Scrip Notes:</strong> Notes issued in specific dollar amounts that could be redeemed according to the rules of the scrip program.</li><li><strong>Receipts:</strong> Documents acknowledging the receipt or transfer of scrip, which may help us understand what happened to it afterward.</li></ul></section>
+<section class="census-section" id="resource-panel-7" aria-labelledby="resource-tab-7"><h2>How to Use the Search</h2><p>Start with the name you know, but try different spellings too. Open every image in the file because useful details may be several pages in.</p></section>
+<section class="census-section" style="background:#f6f3e9" id="resource-panel-8" aria-labelledby="resource-tab-8">
       <h2>Need a Little Help?</h2>
       <p>Scrip records can be a bit tricky to find. I've put together a guide to show you how I search for and download them.</p>
       <p>Finding and Downloading Métis Scrip Records includes a printable research worksheet and an optional personal appointment if you'd like a little extra help.</p>
       <div class="census-links"><a class="census-link-card" href="research-guides.html"><strong>View Research Guides</strong><span>Find the Métis scrip guide and purchase options.</span></a></div>
     </section>
-<section class="census-section"><h2>A Little More Reading</h2><p>If you're curious about the history behind these records, here are a few places to read a little more about Métis scrip and what happened to our ancestors' land.</p><ul class="census-list"><li><a href="https://www.canada.ca/en/library-archives/collection/research-help/indigenous-history/finding-metis-scrip.html" target="_blank" rel="noopener">Finding Métis Scrip</a> | Library and Archives Canada. An introduction to the records and what they contain.</li><li><a href="https://www.metismuseum.ca/resource.php/00725" target="_blank" rel="noopener">Métis Land Rights and Self-Government</a> | Leah Dorion, with Darren R. Préfontaine, Gabriel Dumont Institute (2003). Explores Métis land rights and the loss of land through scrip speculation.</li><li><a href="https://www.metismuseum.ca/resource.php/14265" target="_blank" rel="noopener">Exploitation of Métis Lands</a> | Lawrence J. Barkwell (2013), available through the Gabriel Dumont Institute. A closer look at scrip speculation and fraudulent land transactions.</li><li><a href="https://www.canada.ca/en/library-archives/collection/engage-learn/podcasts/discover/episode-027.html" target="_blank" rel="noopener">Hiding in Plain Sight: The Métis Nation</a> | Library and Archives Canada. A podcast and transcript discussing Métis history and genealogy, including scrip affidavits.</li></ul></section>
+<section class="census-section" id="resource-panel-9" aria-labelledby="resource-tab-9"><h2>A Little More Reading</h2><p>If you're curious about the history behind these records, here are a few places to read a little more about Métis scrip and what happened to our ancestors' land.</p><ul class="census-list"><li><a href="https://www.canada.ca/en/library-archives/collection/research-help/indigenous-history/finding-metis-scrip.html" target="_blank" rel="noopener">Finding Métis Scrip</a> | Library and Archives Canada. An introduction to the records and what they contain.</li><li><a href="https://www.metismuseum.ca/resource.php/00725" target="_blank" rel="noopener">Métis Land Rights and Self-Government</a> | Leah Dorion, with Darren R. Préfontaine, Gabriel Dumont Institute (2003). Explores Métis land rights and the loss of land through scrip speculation.</li><li><a href="https://www.metismuseum.ca/resource.php/14265" target="_blank" rel="noopener">Exploitation of Métis Lands</a> | Lawrence J. Barkwell (2013), available through the Gabriel Dumont Institute. A closer look at scrip speculation and fraudulent land transactions.</li><li><a href="https://www.canada.ca/en/library-archives/collection/engage-learn/podcasts/discover/episode-027.html" target="_blank" rel="noopener">Hiding in Plain Sight: The Métis Nation</a> | Library and Archives Canada. A podcast and transcript discussing Métis history and genealogy, including scrip affidavits.</li></ul></section></div></div>
 <section class="census-section census-save organization-callout"><h2>Keeping Your Records Organized</h2><p>Found some records? Where are you going to put them?</p><p>Come along with me and I'll show you how I keep my own family history organized.</p><div class="organization-actions"><a class="organization-button" href="research-guides.html">Organize Your Family History</a></div></section>
   <nav class="resource-sequence" aria-label="Resource navigation"><div class="resource-sequence-row"><a class="resource-prev" href="mothers-of-resistance.html"><span>← Previous resource</span><strong>Mothers of Resistance</strong></a><a class="resource-next" href="hbc-records.html"><span>Next resource →</span><strong>Hudson's Bay Company Records</strong></a></div><a class="resource-return" href="metis-resources.html">Return to Métis Resources</a></nav></main><section class="hr-contact"><h2>Get in Touch</h2><p>Whether your roots lead you to the banks of the Red River or somewhere beyond, I'm always happy to hear from you.</p><a class="hr-btn" href="mailto:hiddenroots.juanitajordan@gmail.com">Contact Hidden Roots</a></section>
 
@@ -99,5 +125,31 @@ body .organization-callout .organization-button:hover,body .organization-callout
     <p>Where the Red River Flows <span aria-hidden="true">|</span> Grande Prairie, Alberta</p>
     
   </footer>
-</body>
+<script>
+(()=>{
+ const guide=document.querySelector(".hr-research-index");
+ if(!guide)return;
+ const nav=guide.querySelector(".hr-index-nav"),tabs=[...nav.querySelectorAll("button")],panels=[...guide.querySelectorAll(".hr-index-panels>.census-section")];
+ if(!tabs.length||tabs.length!==panels.length)return;
+ nav.setAttribute("role","tablist");nav.setAttribute("aria-orientation","vertical");
+ function select(n,focus=false){
+  tabs.forEach((tab,i)=>{tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(i===n));tab.tabIndex=i===n?0:-1;});
+  panels.forEach((panel,i)=>{panel.setAttribute("role","tabpanel");panel.classList.toggle("is-active",i===n);panel.inert=i!==n;panel.setAttribute("aria-hidden",String(i!==n));});
+  if(focus)tabs[n].focus();
+ }
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener("click",()=>select(i));
+  tab.addEventListener("keydown",e=>{
+   let next=i;
+   if(e.key==="ArrowDown"||e.key==="ArrowRight")next=(i+1)%tabs.length;
+   else if(e.key==="ArrowUp"||e.key==="ArrowLeft")next=(i+tabs.length-1)%tabs.length;
+   else if(e.key==="Home")next=0;
+   else if(e.key==="End")next=tabs.length-1;
+   else return;
+   e.preventDefault();select(next,true);
+  });
+ });
+ select(0);guide.classList.add("hr-index-ready");
+})();
+</script></body>
 </html>
