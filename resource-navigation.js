@@ -3,6 +3,21 @@
 (()=>{
  const page=location.pathname.split("/").pop()||"index.html";
  const vine="floral",vl="floral-vertical-left",vr="floral-vertical-right",cl="floral-corner-left",cr="floral-corner-right",horizontal="floral-horizontal";
+ // Draw only whole vine images. Use their intrinsic aspect ratio, not an assumed tile height.
+ const vineAsset=new Image();
+ vineAsset.src="images/imagesdot-art-floral-vine.png";
+ const withVineRatio=callback=>{
+  if(vineAsset.naturalWidth&&vineAsset.naturalHeight)callback(vineAsset.naturalWidth/vineAsset.naturalHeight);
+  else vineAsset.addEventListener("load",()=>callback(vineAsset.naturalWidth/vineAsset.naturalHeight),{once:true});
+ };
+ const vineFit=(height,maxWidth,ratio)=>{
+  const room=Math.max(0,height-24);
+  if(room<100||maxWidth<30||!Number.isFinite(ratio)||ratio<=0)return null;
+  const gap=12,preferred=maxWidth*ratio;
+  const count=Math.max(1,Math.floor((room+gap)/(preferred+gap)));
+  const length=Math.min(preferred,(room-(count-1)*gap)/count);
+  return {count,length,width:length/ratio,gap,total:count*length+(count-1)*gap};
+ };
  const plans={
   
   
@@ -121,16 +136,20 @@
    }
    alignPair();
    if(fs&&fe){
-    // Extend the floral rails from the first named section to the last, repeating as necessary.
+    // Fit complete, centered vines within the available margins and section height.
     const edgeL=fs.left,edgeR=vw-fs.right;
-    const start=fs.top-m.top,end=fe.bottom-m.top;
-    for(const side of ["left","right"]){
-     const gap=side==="left"?edgeL:edgeR;
-     const railWidth=Math.min(235,Math.max(105,gap+35));
-     const tile=Math.min(800,railWidth*3);
-     const x=(side==="left"?Math.max(railWidth*.35,gap*.5):vw-Math.max(railWidth*.35,gap*.5))-m.left;
-     for(let y=start+tile/2;y<end+tile/2;y+=tile)image(vine,x,y,tile,side==="left"?90:-90);
-    }
+    const start=Math.max(0,fs.top-m.top),end=Math.min(m.height,fe.bottom-m.top);
+    const drawKey=key;
+    withVineRatio(ratio=>{
+     if(lastKey!==drawKey||!layer.isConnected)return;
+     const maxWidth=Math.min(235,edgeL-24,edgeR-24);
+     const fit=vineFit(end-start,maxWidth,ratio);if(!fit)return;
+     const first=start+(end-start-fit.total)/2+fit.length/2;
+     for(const side of ["left","right"]){
+      const x=(side==="left"?edgeL/2:vw-edgeR/2)-m.left;
+      for(let i=0;i<fit.count;i++)image(vine,x,first+i*(fit.length+fit.gap),fit.length,side==="left"?90:-90);
+     }
+    });
    }
   }
   draw();window.addEventListener("resize",draw,{passive:true});window.addEventListener("load",draw,{once:true});
@@ -192,9 +211,25 @@
    el.style.left=(side==="left"?safeLeft-width-6-r.left:safeRight+6-r.left)+"px";
    el.replaceChildren();
    const floral=names.length===1&&names[0]===vine;
-   const tileHeight=floral?width*3:Math.max(130,width*1.1);
-   const count=floral?Math.ceil(height/tileHeight):plan.single?1:Math.max(names.length,Math.min(8,Math.floor(height/(tileHeight*1.9))));
-   el.style.justifyContent=floral?"flex-start":"space-around";
+   if(floral){
+    const drawKey=key;
+    withVineRatio(ratio=>{
+     if(last!==drawKey||!el.isConnected||el.hidden)return;
+     const fit=vineFit(height,width-4,ratio);if(!fit)return;
+     el.replaceChildren();el.style.justifyContent="center";el.style.gap=fit.gap+"px";
+     for(let i=0;i<fit.count;i++){
+      const tile=document.createElement("div"),img=document.createElement("img");
+      tile.className="hr-art-tile";tile.style.height=fit.length+"px";
+      tile.style.setProperty("--art-width",fit.length+"px");
+      tile.style.setProperty("--art-angle",(side==="left"?90:-90)+"deg");
+      img.src=imagePath(vine);img.alt="";img.decoding="async";tile.append(img);el.append(tile);
+     }
+    });
+    continue;
+   }
+   const tileHeight=Math.max(130,width*1.1);
+   const count=plan.single?1:Math.max(names.length,Math.min(8,Math.floor(height/(tileHeight*1.9))));
+   el.style.justifyContent="space-around";
    for(let i=0;i<count;i++){
     const name=names[i%names.length],tile=document.createElement("div"),img=document.createElement("img");
     tile.className="hr-art-tile";tile.style.height=tileHeight+"px";tile.style.setProperty("--art-width",(name===vine?width*3:width*.92)+"px");
