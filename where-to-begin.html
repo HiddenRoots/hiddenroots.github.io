@@ -7,7 +7,8 @@
 .hr-vine-art.left{left:0}.hr-vine-art.right{right:0}
 .hr-vine-art img{display:none}
 .hr-vine-art::before{content:"";position:absolute;top:0;left:0;width:100cqh;height:100cqw;transform-origin:top left;transform:translateX(100cqw) rotate(90deg);background:url("images/imagesdot-art-floral-vine.png") repeat-x left center;background-size:auto 100%;mix-blend-mode:multiply}
-.hr-vine-art.right::before{transform:translateY(100cqh) rotate(-90deg)}
+.hr-vine-art.right{transform:scaleX(-1)}
+.hr-vine-art.right::before{transform:translateX(100cqw) rotate(90deg)}
 .hr-vine-area{container-type:size;contain:none;container-type:normal}
 .hr-vine-art{container-type:size}
 }
