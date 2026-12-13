@@ -8,43 +8,54 @@
 .hr-vine-art img{position:absolute;display:block;max-width:none;max-height:none;margin:0;padding:0;border:0;box-shadow:none;transform-origin:top left;transform:translateX(var(--vine-width)) rotate(90deg);mix-blend-mode:multiply}
 }
 </style><style>
-/* Continuous, compact research guide. */
-.hr-home .hr-guide-group.hr-journey{width:min(calc(100% - 64px),900px);max-width:900px;background:#f3ede2;border:1px solid #d7d1c4;padding:12px 38px;margin:24px auto;border-radius:6px}
+/* Compact interactive research index. All instructions remain available without JavaScript. */
+.hr-guide-intro{min-height:156px;padding:22px 0}
+.hr-guide-intro h1{font-size:clamp(2.3rem,3.5vw,3rem)}
+.hr-guide-intro p{font-size:1.05rem}
+.hr-home .hr-guide-group.hr-journey{width:min(calc(100% - 64px),1120px);max-width:1120px;background:#f3ede2;border:1px solid #d7d1c4;padding:12px;margin:10px auto 14px;border-radius:6px}
 .hr-journey .hr-wrap{width:100%;max-width:none}
-.hr-journey .hr-step-grid{display:flex;flex-direction:column;gap:0}
-.hr-journey .hr-step{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;align-items:start;width:100%;padding:23px 0;border:0;border-radius:0;background:transparent}
-.hr-journey .hr-step:not(:last-child)::after{content:"";position:absolute;bottom:0;left:0;right:0;height:10px;background:linear-gradient(#b99b82,#b99b82) left center / calc(50% - 25px) 1px no-repeat,linear-gradient(#b99b82,#b99b82) right center / calc(50% - 25px) 1px no-repeat,radial-gradient(circle,#bc5633 2.5px,transparent 3px) center / 10px 10px no-repeat,radial-gradient(circle,#bc5633 1.5px,transparent 2px) calc(50% - 9px) center / 7px 7px no-repeat,radial-gradient(circle,#bc5633 1.5px,transparent 2px) calc(50% + 9px) center / 7px 7px no-repeat,radial-gradient(circle,#bc5633 1.5px,transparent 2px) calc(50% - 18px) center / 7px 7px no-repeat,radial-gradient(circle,#bc5633 1.5px,transparent 2px) calc(50% + 18px) center / 7px 7px no-repeat}
-.hr-journey .hr-number{position:static;margin-top:2px}
-.hr-step-copy{min-width:0}
+.hr-journey .hr-step-grid{display:block}
+.hr-index-nav{display:none}
+.hr-index-ready .hr-step-grid{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);gap:12px}
+.hr-index-ready .hr-index-nav{display:flex;flex-direction:column;gap:3px;justify-content:start}
+.hr-index-button{display:flex;align-items:center;gap:9px;width:100%;margin:0;padding:6px 9px;border:1px solid transparent;border-radius:4px;background:transparent;color:#26332e;text-align:left;font:inherit;font-size:.95rem;line-height:1.25;cursor:pointer}
+.hr-index-button[aria-selected="true"]{background:#143f34;color:white}
+.hr-index-button:hover:not([aria-selected="true"]){background:#e7dfd2}
+.hr-index-button:focus-visible{outline:3px solid #bc5633;outline-offset:2px}
+.hr-index-number{display:grid;place-items:center;flex:0 0 25px;height:25px;background:#143f34;color:white;border-radius:50%;font-weight:700}
+.hr-index-button[aria-selected="true"] .hr-index-number{background:white;color:#143f34}
+.hr-index-panels{min-width:0}
+.hr-index-ready .hr-index-panels{display:grid;background:#fcfaf5;border:1px solid #d7d1c4;border-radius:4px}
+.hr-journey .hr-step{position:relative;padding:18px 22px;border:0;background:transparent;width:100%;min-width:0}
+.hr-index-ready .hr-step{grid-area:1/1;visibility:hidden;pointer-events:none}
+.hr-index-ready .hr-step.is-active{visibility:visible;pointer-events:auto}
+.hr-step-copy p{line-height:1.45;margin:0 0 10px}
 .hr-step-copy p:last-child{margin-bottom:0}
 .hr-step-links{display:flex;flex-direction:column;gap:5px;margin-top:10px}
-.hr-next-pair{width:min(calc(100% - 64px),900px);margin:24px auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.hr-home .hr-next-pair .hr-next{width:100%;margin:0;display:flex;flex-direction:column;align-items:center;background:#dfe8df;color:#26332e;border:1px solid #143f34}
+.hr-next-pair{width:min(calc(100% - 64px),1120px);margin:0 auto 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hr-next-pair::before{content:"";grid-column:1/-1;height:8px;background:linear-gradient(#b99b82,#b99b82) left center / calc(50% - 22px) 1px no-repeat,linear-gradient(#b99b82,#b99b82) right center / calc(50% - 22px) 1px no-repeat,radial-gradient(circle,#bc5633 2px,transparent 3px) center / 10px 10px no-repeat,radial-gradient(circle,#bc5633 1.5px,transparent 2px) calc(50% - 9px) center / 7px 7px no-repeat,radial-gradient(circle,#bc5633 1.5px,transparent 2px) calc(50% + 9px) center / 7px 7px no-repeat}
+.hr-home .hr-next-pair .hr-next{width:100%;margin:0;padding:15px 18px;display:flex;flex-direction:column;align-items:center;background:#dfe8df;color:#26332e;border:1px solid #143f34}
 .hr-home .hr-next-pair .hr-organize{background:#f0ded2;border-color:#bc5633}
-.hr-home .hr-next-pair .hr-next h2{color:#143f34;font-size:2rem}
+.hr-home .hr-next-pair .hr-next h2{color:#143f34;font-size:1.65rem;line-height:1.15;margin:0 0 8px}
 .hr-home .hr-next-pair .hr-organize h2{color:#9c4327}
-.hr-home .hr-next-pair .hr-next p{color:#26332e}
-.hr-home .hr-next-pair .hr-next .hr-btn{margin-top:auto;background:#143f34;color:white;text-align:center}
+.hr-home .hr-next-pair .hr-next p{color:#26332e;font-size:.95rem;line-height:1.4;margin:0 0 8px}
+.hr-home .hr-next-pair .hr-next .hr-btn{margin-top:auto;padding:8px 14px;background:#143f34;color:white;text-align:center}
 .hr-home .hr-next-pair .hr-organize .hr-btn{background:#bc5633}
 @media(max-width:760px){
-.hr-home .hr-guide-group.hr-journey{width:calc(100% - 32px);padding:6px 16px}
-.hr-journey .hr-step{gap:12px;padding:20px 0}
+.hr-guide-intro{min-height:180px;padding:24px 0}
+.hr-home .hr-guide-group.hr-journey{width:calc(100% - 32px);padding:10px}
+.hr-index-ready .hr-step-grid{grid-template-columns:1fr}
+.hr-journey .hr-step{padding:16px}
 .hr-next-pair{width:calc(100% - 32px);grid-template-columns:1fr}
 }
-</style></head><body class="hr-home"><header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html" aria-current="page">Where to Begin</a><a href="metis-resources.html">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header><main><section class="hr-guide-intro"><div class="hr-wrap"><h1>Where to Begin</h1><p>Family history can feel like a lot at first. Start with what you know, take it one person at a time and keep notes as you go.</p></div></section><div class="hr-vine-area"><div class="hr-wrap"><p class="hr-photo-credit">Photograph of the Narroway River, Alberta, from my personal collection.</p></div><div class="hr-vine-art left" aria-hidden="true"><img src="images/imagesdot-art-floral-vine.png" alt=""></div><div class="hr-vine-art right" aria-hidden="true"><img src="images/imagesdot-art-floral-vine.png" alt=""></div><section class="hr-guide-group hr-journey" aria-label="Seven steps to researching your family history"><div class="hr-wrap"><div class="hr-step-grid"><article class="hr-step"><span class="hr-number">1</span><div class="hr-step-copy"><h3>Start With Yourself</h3>
-          <p>Write down your name, birth details and what you know about your parents and grandparents.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Family_Group_Record.pdf" target="_blank" rel="noopener">View the Family Group Record</a></div></div></article>
-<article class="hr-step"><span class="hr-number">2</span><div class="hr-step-copy"><h3>Gather What You Already Have</h3>
-          <p>Time to dig through those old boxes, photo albums and forgotten drawers. You never know what little treasures you might already have tucked away at home. Look for certificates, photos, letters, obituaries, family Bibles and other records.</p></div></article>
-<article class="hr-step"><span class="hr-number">3</span><div class="hr-step-copy"><h3>Talk to Your Family</h3>
-          <p>Put a pot of coffee on and sit down with your family. Sometimes the best research discoveries come from a conversation rather than a historical record. Ask relatives about the names, places and family stories they remember.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Talk_to_Your_Family_Guide.pdf" target="_blank" rel="noopener">View the Interview Guide</a><a class="step-download" href="downloads/Hidden_Roots_Correspondence_Tracker.pdf" target="_blank" rel="noopener">View the Communication Log</a></div></div></article>
-<article class="hr-step"><span class="hr-number">4</span><div class="hr-step-copy"><h3>Build Your Family Tree</h3>
-          <p>Add what you know to a family tree. The missing pieces will show you where to look next.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Five_Generation_Pedigree.pdf" target="_blank" rel="noopener">View Five Generations at a Glance</a><a class="step-download" href="downloads/Hidden_Roots_Six_Generation_Pedigree.pdf" target="_blank" rel="noopener">View Six Generations at a Glance</a></div></div></article>
-<article class="hr-step"><span class="hr-number">5</span><div class="hr-step-copy"><h3>Make a Research Plan</h3>
-          <p>Write down what you want to find. Start with birth, marriage and death records, census records and church registers. These can help you learn where your ancestors lived, who their family members were and where to look next.</p><p>Once you've established those family connections, you can begin exploring more specific records, such as Métis scrip and Hudson's Bay Company records.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Research_Plan.pdf" target="_blank" rel="noopener">View the Research Plan</a></div></div></article>
-<article class="hr-step"><span class="hr-number">6</span><div class="hr-step-copy"><h3>Keep Track of Your Research</h3>
-          <p>Trust me, you don't want to spend an evening searching for a record you already found six months ago. Keep track of where you've looked and what you've found. Make a note of what you still need to check.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Research_Log_Centered.pdf" target="_blank" rel="noopener">View the Research Log</a></div></div></article>
-<article class="hr-step"><span class="hr-number">7</span><div class="hr-step-copy"><h3>Check What You Found</h3>
-          <p>Compare the records you've found. If the details don't match, make a note instead of guessing. Use the research checklist to help you keep track of which records you've searched and which ones you still need to look for.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Research_Checklist_Revised.pdf" target="_blank" rel="noopener">View the Research Checklist</a></div></div></article></div></div></section><div class="hr-next-pair"><section class="hr-next hr-organize"><h2>Keeping Your Records Organized</h2><p>As your family tree grows, so will your collection of records, photographs and research notes. It's much easier to get organized now than to sort through years of research later.</p><p>Come along with me and I'll show you how I keep my own family history organized.</p><a class="hr-btn" href="research-guides.html">Organize Your Family History</a></section><section class="hr-next"><h2>Ready to Explore the Records?</h2><p>Not sure which records to look at first? I've arranged the Métis Resources page to help you work through your family history, beginning with census records and moving into more specific historical records.</p><p>Take your time, work backwards through your family tree and follow the clues your ancestors have left behind.</p><a class="hr-btn" href="metis-resources.html">Explore Métis Resources →</a></section></div></div></main><section class="hr-contact"><h2>Get in Touch</h2><p>Whether your roots lead you to the banks of the Red River or somewhere beyond, I'm always happy to hear from you.</p><a class="hr-btn" href="mailto:hiddenroots.juanitajordan@gmail.com">Contact Hidden Roots</a></section><footer class="hr-footer"><div class="hr-wrap"><span>© 2026 Hidden Roots | Grande Prairie, Alberta</span><nav class="hr-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="where-to-begin.html" aria-current="page">Where to Begin</a><a href="metis-resources.html">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></footer><script>
+</style></head><body class="hr-home"><header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html" aria-current="page">Where to Begin</a><a href="metis-resources.html">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header><main><section class="hr-guide-intro"><div class="hr-wrap"><h1>Where to Begin</h1><p>Family history can feel like a lot at first. Start with what you know, take it one person at a time and keep notes as you go.</p></div></section><div class="hr-vine-area"><div class="hr-wrap"><p class="hr-photo-credit">Photograph of the Narroway River, Alberta, from my personal collection.</p></div><div class="hr-vine-art left" aria-hidden="true"><img src="images/imagesdot-art-floral-vine.png" alt=""></div><div class="hr-vine-art right" aria-hidden="true"><img src="images/imagesdot-art-floral-vine.png" alt=""></div><section class="hr-guide-group hr-journey" aria-label="Seven steps to researching your family history"><div class="hr-wrap"><div class="hr-step-grid"><div class="hr-index-nav" aria-label="Research steps"><button type="button" class="hr-index-button" id="step-tab-1" aria-controls="step-panel-1"><span class="hr-index-number">1</span><span>Start With Yourself</span></button><button type="button" class="hr-index-button" id="step-tab-2" aria-controls="step-panel-2"><span class="hr-index-number">2</span><span>Gather What You Already Have</span></button><button type="button" class="hr-index-button" id="step-tab-3" aria-controls="step-panel-3"><span class="hr-index-number">3</span><span>Talk to Your Family</span></button><button type="button" class="hr-index-button" id="step-tab-4" aria-controls="step-panel-4"><span class="hr-index-number">4</span><span>Build Your Family Tree</span></button><button type="button" class="hr-index-button" id="step-tab-5" aria-controls="step-panel-5"><span class="hr-index-number">5</span><span>Make a Research Plan</span></button><button type="button" class="hr-index-button" id="step-tab-6" aria-controls="step-panel-6"><span class="hr-index-number">6</span><span>Keep Track of Your Research</span></button><button type="button" class="hr-index-button" id="step-tab-7" aria-controls="step-panel-7"><span class="hr-index-number">7</span><span>Check What You Found</span></button></div><div class="hr-index-panels"><article class="hr-step" id="step-panel-1" aria-labelledby="step-tab-1"><div class="hr-step-copy"><h3>Start With Yourself</h3>
+          <p>Write down your name, birth details and what you know about your parents and grandparents.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Family_Group_Record.pdf" target="_blank" rel="noopener">View the Family Group Record</a></div></div></article><article class="hr-step" id="step-panel-2" aria-labelledby="step-tab-2"><div class="hr-step-copy"><h3>Gather What You Already Have</h3>
+          <p>Time to dig through those old boxes, photo albums and forgotten drawers. You never know what little treasures you might already have tucked away at home. Look for certificates, photos, letters, obituaries, family Bibles and other records.</p></div></article><article class="hr-step" id="step-panel-3" aria-labelledby="step-tab-3"><div class="hr-step-copy"><h3>Talk to Your Family</h3>
+          <p>Put a pot of coffee on and sit down with your family. Sometimes the best research discoveries come from a conversation rather than a historical record. Ask relatives about the names, places and family stories they remember.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Talk_to_Your_Family_Guide.pdf" target="_blank" rel="noopener">View the Interview Guide</a><a class="step-download" href="downloads/Hidden_Roots_Correspondence_Tracker.pdf" target="_blank" rel="noopener">View the Communication Log</a></div></div></article><article class="hr-step" id="step-panel-4" aria-labelledby="step-tab-4"><div class="hr-step-copy"><h3>Build Your Family Tree</h3>
+          <p>Add what you know to a family tree. The missing pieces will show you where to look next.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Five_Generation_Pedigree.pdf" target="_blank" rel="noopener">View Five Generations at a Glance</a><a class="step-download" href="downloads/Hidden_Roots_Six_Generation_Pedigree.pdf" target="_blank" rel="noopener">View Six Generations at a Glance</a></div></div></article><article class="hr-step" id="step-panel-5" aria-labelledby="step-tab-5"><div class="hr-step-copy"><h3>Make a Research Plan</h3>
+          <p>Write down what you want to find. Start with birth, marriage and death records, census records and church registers. These can help you learn where your ancestors lived, who their family members were and where to look next.</p><p>Once you've established those family connections, you can begin exploring more specific records, such as Métis scrip and Hudson's Bay Company records.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Research_Plan.pdf" target="_blank" rel="noopener">View the Research Plan</a></div></div></article><article class="hr-step" id="step-panel-6" aria-labelledby="step-tab-6"><div class="hr-step-copy"><h3>Keep Track of Your Research</h3>
+          <p>Trust me, you don't want to spend an evening searching for a record you already found six months ago. Keep track of where you've looked and what you've found. Make a note of what you still need to check.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Research_Log_Centered.pdf" target="_blank" rel="noopener">View the Research Log</a></div></div></article><article class="hr-step" id="step-panel-7" aria-labelledby="step-tab-7"><div class="hr-step-copy"><h3>Check What You Found</h3>
+          <p>Compare the records you've found. If the details don't match, make a note instead of guessing. Use the research checklist to help you keep track of which records you've searched and which ones you still need to look for.</p><div class="hr-step-links"><a class="step-download" href="downloads/Hidden_Roots_Research_Checklist_Revised.pdf" target="_blank" rel="noopener">View the Research Checklist</a></div></div></article></div></div></div></section><div class="hr-next-pair"><section class="hr-next hr-organize"><h2>Keeping Your Records Organized</h2><p>As your family tree grows, so will your collection of records, photographs and research notes. It's much easier to get organized now than to sort through years of research later.</p><p>Come along with me and I'll show you how I keep my own family history organized.</p><a class="hr-btn" href="research-guides.html">Organize Your Family History</a></section><section class="hr-next"><h2>Ready to Explore the Records?</h2><p>Not sure which records to look at first? I've arranged the Métis Resources page to help you work through your family history, beginning with census records and moving into more specific historical records.</p><p>Take your time, work backwards through your family tree and follow the clues your ancestors have left behind.</p><a class="hr-btn" href="metis-resources.html">Explore Métis Resources →</a></section></div></div></main><section class="hr-contact"><h2>Get in Touch</h2><p>Whether your roots lead you to the banks of the Red River or somewhere beyond, I'm always happy to hear from you.</p><a class="hr-btn" href="mailto:hiddenroots.juanitajordan@gmail.com">Contact Hidden Roots</a></section><footer class="hr-footer"><div class="hr-wrap"><span>© 2026 Hidden Roots | Grande Prairie, Alberta</span><nav class="hr-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="where-to-begin.html" aria-current="page">Where to Begin</a><a href="metis-resources.html">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></footer><script>
 document.addEventListener("DOMContentLoaded",()=>{
  const area=document.querySelector(".hr-vine-area"),panel=document.querySelector(".hr-journey"),rails=[...document.querySelectorAll(".hr-vine-art")];
  if(!area||!panel||rails.length!==2)return;
@@ -53,15 +64,16 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(!asset.naturalWidth)return;
   const w=rails[0].getBoundingClientRect().width;
   if(w<=0)return;
-  const a=area.getBoundingClientRect(),p=panel.getBoundingClientRect();
+  const a=area.getBoundingClientRect(),p=panel.getBoundingClientRect(),bottom=document.querySelector(".hr-next-pair").getBoundingClientRect().bottom;
   const count=2;
-  const gap=16;
-  const length=Math.min(w*asset.naturalWidth/asset.naturalHeight,(p.height-gap)/count);
+  const gap=12;
+  const available=bottom-p.top;
+  const length=Math.min(w*asset.naturalWidth/asset.naturalHeight,(available-gap)/count);
   const vineWidth=length*asset.naturalHeight/asset.naturalWidth;
   const total=count*length+gap;
   for(const rail of rails){
    rail.style.visibility=count?"visible":"hidden";
-   rail.style.top=(p.top-a.top+(p.height-total)/2)+"px";
+   rail.style.top=(p.top-a.top+(available-total)/2)+"px";
    rail.style.height=total+"px";
    rail.style.setProperty("--vine-width",vineWidth+"px");
    const images=[];
@@ -74,4 +86,31 @@ document.addEventListener("DOMContentLoaded",()=>{
  if("ResizeObserver"in window)new ResizeObserver(layout).observe(panel);
  if(document.fonts?.ready)document.fonts.ready.then(layout);
 });
+</script><script>
+(()=>{
+ const guide=document.querySelector(".hr-journey");
+ if(!guide)return;
+ const nav=guide.querySelector(".hr-index-nav");
+ const tabs=[...nav.querySelectorAll("button")],panels=[...guide.querySelectorAll(".hr-index-panels .hr-step")];
+ if(tabs.length!==7||panels.length!==7)return;
+ nav.setAttribute("role","tablist");nav.setAttribute("aria-orientation","vertical");
+ function select(n,focus=false){
+  tabs.forEach((tab,i)=>{tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(i===n));tab.tabIndex=i===n?0:-1;});
+  panels.forEach((panel,i)=>{panel.setAttribute("role","tabpanel");panel.classList.toggle("is-active",i===n);panel.inert=i!==n;panel.setAttribute("aria-hidden",String(i!==n));});
+  if(focus)tabs[n].focus();
+ }
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener("click",()=>select(i));
+  tab.addEventListener("keydown",e=>{
+   let next=i;
+   if(e.key==="ArrowDown"||e.key==="ArrowRight")next=(i+1)%tabs.length;
+   else if(e.key==="ArrowUp"||e.key==="ArrowLeft")next=(i+tabs.length-1)%tabs.length;
+   else if(e.key==="Home")next=0;
+   else if(e.key==="End")next=tabs.length-1;
+   else return;
+   e.preventDefault();select(next,true);
+  });
+ });
+ select(0);guide.classList.add("hr-index-ready");
+})();
 </script></body></html>
