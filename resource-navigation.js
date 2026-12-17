@@ -45,7 +45,7 @@
  // Revised, individually anchored artwork for the eight requested pages.
  const revised={
   "index.html":{intro:".hr-welcome",left:["fiddle"],right:["fiddle"],size:540,home:true},
-  "metis-resources.html":{intro:".resource-intro",left:["fiddle"],right:["fiddle"],size:560,flowers:".resource-directory"},
+
   "red-river-ancestry.html":{intro:".hr-featured-resource",left:[cl],right:[cr],size:440,flowers:".hr-featured-resource",noVertical:true},
   "metis-scrip.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index",noVertical:true},
   "hbc-records.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index",noVertical:true},
