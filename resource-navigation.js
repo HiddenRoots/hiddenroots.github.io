@@ -46,10 +46,10 @@
  const revised={
   "index.html":{intro:".hr-welcome",left:["fiddle"],right:["fiddle"],size:540,home:true},
 
-  "red-river-ancestry.html":{intro:".hr-featured-resource",left:[cl],right:[cr],size:440,flowers:".hr-featured-resource",noVertical:true},
-  "metis-scrip.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index",noVertical:true},
-  "hbc-records.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index",noVertical:true},
-  "passenger-lists.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index",noVertical:true},
+  "red-river-ancestry.html":{intro:".hr-featured-resource",left:[vine],right:[vine],size:235,flowers:".hr-featured-resource"},
+  "metis-scrip.html":{intro:".census-intro",left:[vine],right:[vine],size:235,flowers:".hr-research-index"},
+  "hbc-records.html":{intro:".census-intro",left:[vine],right:[vine],size:235,flowers:".hr-research-index"},
+  "passenger-lists.html":{intro:".census-intro",left:[vine],right:[vine],size:235,flowers:".hr-research-index"},
   "presentations.html":{intro:".presentations-intro",left:["fiddle"],right:["fiddle"],size:630}
  };
  if(revised[page]){
@@ -85,27 +85,14 @@
    if(refit){
     const content=fs||r;
     const left=Math.max(0,Math.min(r.left,content.left)-m.left),right=Math.max(0,m.right-Math.max(r.right,content.right));
-    const width=Math.min(330,left-24,right-24);
-    const top=Math.max(8,r.top-m.top),end=Math.min(limit,fe?fe.bottom-m.top:r.bottom-m.top);
-    if(width<50||end-top<60)return;
+    const top=Math.max(12,r.top-m.top),end=Math.min(limit,fe?fe.bottom-m.top:r.bottom-m.top);
     const drawKey=key;
-    const assets=[cl,cr].map(name=>{const img=new Image();img.src=src(name);return img;});
-    Promise.all(assets.map(img=>img.decode())).then(()=>{
+    withVineRatio(ratio=>{
      if(lastKey!==drawKey||!layer.isConnected)return;
-     const ratio=Math.max(...assets.map(img=>img.naturalHeight/img.naturalWidth));
-     const w=Math.min(width,(end-top-12)/ratio);
-     if(w<40)return;
-     const h=w*ratio;
-     image(cl,left/2,top+h/2,w,0);image(cr,m.width-right/2,top+h/2,w,0);
-     if(p.noVertical)return;
-     const start=top+h+16;
-     withVineRatio(vratio=>{
-      if(lastKey!==drawKey||!layer.isConnected)return;
-      const fit=vineFit(end-start,Math.min(235,left-24,right-24),vratio);if(!fit)return;
-      const first=start+(end-start-fit.total)/2+fit.length/2;
-      for(const side of ["left","right"])for(let i=0;i<fit.count;i++)image(vine,side==="left"?left/2:m.width-right/2,first+i*(fit.length+fit.gap),fit.length,side==="left"?90:-90);
-     });
-    }).catch(()=>{});
+     const fit=vineFit(end-top,Math.min(235,left-24,right-24),ratio);if(!fit)return;
+     const first=top+(end-top-fit.total)/2+fit.length/2;
+     for(const side of ["left","right"])for(let i=0;i<fit.count;i++)image(vine,side==="left"?left/2:m.width-right/2,first+i*(fit.length+fit.gap),fit.length,side==="left"?90:-90);
+    });
     return;
    }
    const leftGap=r.left,rightGap=vw-r.right;
