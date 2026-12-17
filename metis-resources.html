@@ -75,6 +75,19 @@ body.metis-resource-page main .hr-resource-grid a.hr-resource-card:nth-child(n){
 body.metis-resource-page main .hr-resource-grid a.hr-resource-card h3{background:#143f34;color:#fff;width:100%;box-sizing:border-box;gap:8px}
 body.metis-resource-page main .hr-resource-grid a.hr-resource-card h3::after{content:"→";flex:none;font-family:Arial,sans-serif}
 body.metis-resource-page main .hr-resource-grid a.hr-resource-card:hover h3{background:#205446;text-decoration:underline;text-underline-offset:3px}
+</style><style>
+/* Wider editorial resource layout, with advice alongside the directory. */
+body.metis-resource-page main .hr-resource-layout{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,3fr) minmax(240px,1fr);gap:32px;align-items:start;width:min(calc(100% - 64px),1320px);margin:16px auto 30px}
+body.metis-resource-page main .hr-resource-primary{min-width:0}
+body.metis-resource-page main .hr-resource-layout .resource-intro{width:100%;max-width:none;margin:0 0 14px;padding:0}
+body.metis-resource-page main .hr-resource-layout .resource-intro-copy p{margin:0 0 10px;text-align:left;line-height:1.55}
+body.metis-resource-page main .hr-resource-layout .resource-directory{width:100%;max-width:none;margin:0;padding:0}
+body.metis-resource-page main .hr-resource-advice{min-width:0;border-left:1px solid #d7d1c4;padding:4px 0 0 24px;box-sizing:border-box}
+body.metis-resource-page main .hr-resource-advice .resource-advice{background:transparent;border:0;padding:0;margin:0;line-height:1.65;text-align:left;color:#26332e}
+body.metis-resource-page main .hr-resource-advice strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.65rem;line-height:1.15;color:#143f34;margin-bottom:12px}
+body.metis-resource-page main .hr-resource-fiddle{display:block;width:100%;max-width:260px;height:auto;object-fit:contain;opacity:.15;margin:24px auto 0;pointer-events:none}
+@media(max-width:950px){body.metis-resource-page main .hr-resource-layout{grid-template-columns:minmax(0,1fr);gap:24px}body.metis-resource-page main .hr-resource-advice{border-left:0;border-top:1px solid #d7d1c4;padding:18px 0 0}body.metis-resource-page main .hr-resource-fiddle{display:none}}
+@media(max-width:650px){body.metis-resource-page main .hr-resource-layout{width:calc(100% - 32px);margin-top:12px}}
 </style></head>
 <body class="metis-resource-page">
   <header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html">Where to Begin</a><a href="metis-resources.html" aria-current="page">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header>
@@ -82,16 +95,13 @@ body.metis-resource-page main .hr-resource-grid a.hr-resource-card:hover h3{back
   <main>
     <section class="metis-resource-banner"><img class="metis-family-desktop" src="images/metis-family-banner-v3.jpg" alt=""><div class="hr-wrap"><h1>Métis Resources</h1><p>Explore the records, stories and resources that can help you discover more about your Métis ancestors.</p><img class="metis-family-mobile" src="images/metis-family-banner-v3.jpg" alt="Historical family photograph from my personal collection"></div></section>
     <div class="hr-wrap"><p class="metis-photo-credit">My great-grandmother and her family in Northern Alberta, from my personal collection.</p></div>
-    <section class="resource-intro">
-      <div class="resource-intro-copy">
-        <p>I have spent years digging through websites to find information about my own family. Sometimes I was searching for a missing ancestor. Other times, I wanted to learn more about a great-grandparent's life or uncover a hidden truth.</p>
-        <p>Along the way, I found some real hidden gems. Some are websites not many people have heard of. One does not even exist anymore unless you find it through the Wayback Machine.</p>
-        <p>I have put together a list of these website gems, along with information on how to access them and use what they have to offer.</p>
-        <p class="resource-advice"><strong>My biggest piece of advice is this:</strong> do not rely only on family tree websites to build your family tree. Follow the sources. Open the records. Read the files. Download them when you can, order them if you can. Sometimes family tree websites only give you a small amount of information when there is MUCH more to find in the whole file.</p>
-      </div>
-    </section>
-
-    <section class="resource-directory" aria-label="Métis resources"><p class="resource-guide">Not sure where to start? I have arranged these resources in the order I would use them when researching a family line.</p><div class="hr-resource-grid"><a class="hr-resource-card" href="census-records.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/census-1911-unhighlighted.png" alt="" loading="lazy"></div><h3>1. Census Records</h3></a>
+    <div class="hr-resource-layout">
+  <div class="hr-resource-primary">
+    <section class="resource-intro"><div class="resource-intro-copy">
+      <p>I have spent years digging through websites to find information about my own family. Sometimes I was searching for a missing ancestor. Other times, I wanted to learn more about a great-grandparent's life or uncover a hidden truth. Along the way, I found some real hidden gems. Some are websites not many people have heard of. One does not even exist anymore unless you find it through the Wayback Machine.</p>
+      <p>I have put together a list of these website gems, along with information on how to access them and use what they have to offer. I have arranged these resources in the order I would use them when researching a family line.</p>
+    </div></section>
+    <section class="resource-directory" aria-label="Métis resources"><div class="hr-resource-grid"><a class="hr-resource-card" href="census-records.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/census-1911-unhighlighted.png" alt="" loading="lazy"></div><h3>1. Census Records</h3></a>
 <a class="hr-resource-card" href="red-river-ancestry.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/red-river-sash-final.png" alt="" loading="lazy"></div><h3>2. Red River Ancestry Records</h3></a>
 <a class="hr-resource-card" href="mothers-of-resistance.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/mothers-of-resistance-banner.jpg" alt="" loading="lazy"></div><h3>3. Mothers of Resistance</h3></a>
 <a class="hr-resource-card" href="metis-scrip.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/metis-scrip-banner.png" alt="" loading="lazy"></div><h3>4. Métis Scrip Records</h3></a>
@@ -99,6 +109,9 @@ body.metis-resource-page main .hr-resource-grid a.hr-resource-card:hover h3{back
 <a class="hr-resource-card" href="military-records.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/military-records-banner.png" alt="" loading="lazy"></div><h3>6. Military Records</h3></a>
 <a class="hr-resource-card" href="passenger-lists.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/passenger-lists-banner.png" alt="" loading="lazy"></div><h3>7. Passenger Lists</h3></a><a class="hr-resource-card hr-guidance-card" href="research-ethics.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/research-ethics-banner.jpg" alt="" loading="lazy"></div><h3>Research Ethics and Respectful Practice</h3></a>
 <a class="hr-resource-card hr-guidance-card" href="indigenous-case-studies.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/indigenous-case-studies-banner.png" alt="" loading="lazy"></div><h3>Indigenous Case Studies</h3></a></div></section>
+  </div>
+  <aside class="hr-resource-advice" aria-label="Research advice"><p class="resource-advice"><strong>My biggest piece of advice is this:</strong> do not rely only on family tree websites to build your family tree. Follow the sources. Open the records. Read the files. Download them when you can, order them if you can. Sometimes family tree websites only give you a small amount of information when there is MUCH more to find in the whole file.</p><img class="hr-resource-fiddle" src="images/dot-art-fiddle.png" alt="" aria-hidden="true"></aside>
+</div>
   </main><section class="hr-contact"><h2>Get in Touch</h2><p>Whether your roots lead you to the banks of the Red River or somewhere beyond, I'm always happy to hear from you.</p><a class="hr-btn" href="mailto:hiddenroots.juanitajordan@gmail.com">Contact Hidden Roots</a></section>
 
   <footer class="site-footer">
