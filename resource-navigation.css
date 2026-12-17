@@ -25,3 +25,6 @@ body .census-section.census-save.organization-callout .organization-button,body.
 body main nav.resource-sequence .resource-sequence-row a:is(.resource-prev,.resource-next){width:fit-content;max-width:min(100%,300px);min-width:0}
 body main nav.resource-sequence .resource-sequence-row a.resource-prev{justify-self:start}
 body main nav.resource-sequence .resource-sequence-row a.resource-next{justify-self:end}
+
+/* Resource banner headings: exact Census Records font size at every viewport. */
+body :is(.census-records-banner,.red-river-banner,.mothers-banner,.scrip-banner,.hbc-banner,.military-banner,.passenger-banner,.research-ethics-banner,.indigenous-cases-banner,.metis-resource-banner) h1{font-size:clamp(2.6rem,4.5vw,3.8rem)!important}
