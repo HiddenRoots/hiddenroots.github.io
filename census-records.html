@@ -78,6 +78,33 @@ body main .hr-org-invitation .organization-actions{margin:0;padding:0}
 body main .hr-org-invitation.hr-org-invitation :is(.organization-button,.hr-btn){display:inline-block;margin:0;padding:10px 16px;background:#bc5633;color:#fff;border:1px solid #bc5633;border-radius:4px;text-align:center;font-weight:600;text-decoration:none}
 body main .hr-org-invitation.hr-org-invitation :is(.organization-button,.hr-btn):hover{background:#984326;border-color:#984326}
 @media(max-width:760px){body main .hr-org-invitation.hr-org-invitation{width:calc(100% - 32px);grid-template-columns:1fr;gap:10px;padding:20px 8px}body main .hr-org-invitation .organization-actions{justify-self:start}}
+</style><style>
+/* Visible, consistent resource actions; organization invitation deliberately excluded. */
+body main a.census-link-card[href],body main a.military-action[href]{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-height:48px;background:#143f34;color:#fff;border:1px solid #143f34;border-radius:5px;padding:12px 16px;text-align:center;text-decoration:none;font-weight:700;box-shadow:0 3px 0 #0d2b23;cursor:pointer}
+body main a.census-link-card[href] strong{color:#fff;text-decoration:none}
+body main a.census-link-card[href] span{color:#fff;font-weight:400}
+body main a.census-link-card[href] strong::after{content:" →";display:inline-block;margin-left:5px}
+body main a.census-link-card[href][target="_blank"] strong::after{content:" ↗"}
+body main a.military-action[href]::after{content:" →"}
+body main a.census-link-card[href]:hover,body main a.military-action[href]:hover{background:#205446;border-color:#205446;box-shadow:0 3px 0 #0d2b23}
+body main a.census-link-card[href]:focus-visible,body main a.military-action[href]:focus-visible,body main a.hr-resource-card[href]:focus-visible{outline:3px solid #bc5633;outline-offset:3px}
+body main .hr-research-index button.hr-index-button{border:1px solid #b9c9bf;background:#fcfaf5;color:#143f34;min-height:42px;cursor:pointer}
+body main .hr-research-index button.hr-index-button[aria-selected="true"]{background:#143f34;border-color:#143f34;color:#fff}
+body main .hr-research-index button.hr-index-button:not([aria-selected="true"]):hover{background:#dfe8df;border-color:#143f34}
+body main .hr-research-index button.hr-index-button::after{content:"›";margin-left:auto;font-size:1.2rem}
+body main .hr-research-index .census-list a[href],body main .ethics-panel a[href],body main .resource-site-preview figcaption a[href]{color:#143f34;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+body main .hr-research-index .census-list a[href]:hover,body main .ethics-panel a[href]:hover,body main .resource-site-preview figcaption a[href]:hover{color:#9c4327}
+body main .resource-site-preview>a[href]{cursor:pointer}
+body main .resource-site-preview>a[href]:hover img{outline:2px solid #143f34;outline-offset:2px}
+body main nav.resource-sequence a:is(.resource-prev,.resource-next,.resource-return){border:1px solid #143f34;border-radius:5px;background:#fcfaf5;color:#143f34;padding:10px 16px;text-decoration:none;box-sizing:border-box;cursor:pointer}
+body main nav.resource-sequence a.resource-return{background:#143f34;color:#fff;display:table;margin:12px auto 0;text-align:center}
+body main nav.resource-sequence a:is(.resource-prev,.resource-next,.resource-return):hover{background:#205446;color:#fff}
+body main nav.resource-sequence a:is(.resource-prev,.resource-next,.resource-return):hover *{color:#fff}
+body main nav.resource-sequence a:focus-visible{outline:3px solid #bc5633;outline-offset:3px}
+body.metis-resource-page main .hr-resource-grid a.hr-resource-card:nth-child(n){border:1px solid #143f34;box-shadow:0 3px 0 #143f34;cursor:pointer}
+body.metis-resource-page main .hr-resource-grid a.hr-resource-card h3{background:#143f34;color:#fff;width:100%;box-sizing:border-box;gap:8px}
+body.metis-resource-page main .hr-resource-grid a.hr-resource-card h3::after{content:"→";flex:none;font-family:Arial,sans-serif}
+body.metis-resource-page main .hr-resource-grid a.hr-resource-card:hover h3{background:#205446;text-decoration:underline;text-underline-offset:3px}
 </style></head>
 <body class="census-records-page">
   <header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html">Where to Begin</a><a href="metis-resources.html" aria-current="page">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header><section class="census-records-banner"><img class="census-record-desktop" src="images/census-1911-unhighlighted.png" alt=""><div class="hr-wrap"><h1>Census Records</h1><p>Learn how census records can help you trace your Métis ancestors through time.</p><img class="census-record-mobile" src="images/census-1911-unhighlighted.png" alt="Page from the 1911 Census of Canada"></div></section><div class="hr-wrap"><p class="census-photo-credit">1911 Census of Canada, family research collection.</p></div>
