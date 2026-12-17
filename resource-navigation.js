@@ -47,7 +47,7 @@
   "index.html":{intro:".hr-welcome",left:["fiddle"],right:["fiddle"],size:540,home:true},
   "metis-resources.html":{intro:".resource-intro",left:["fiddle"],right:["fiddle"],size:560,flowers:".resource-directory"},
   "red-river-ancestry.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
-  "metis-scrip.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
+  "metis-scrip.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index"},
   "hbc-records.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
   "passenger-lists.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
   "presentations.html":{intro:".presentations-intro",left:["fiddle"],right:["fiddle"],size:630}
@@ -72,7 +72,8 @@
    const vw=document.documentElement.clientWidth,m=main.getBoundingClientRect(),r=intro.getBoundingClientRect();
    const sections=p.flowers?Array.from(main.querySelectorAll(p.flowers)):[];
    const fs=sections[0]?.getBoundingClientRect(),fe=sections.at(-1)?.getBoundingClientRect();
-   const limit=safeBottom(m);
+   const org=page==="metis-scrip.html"?main.querySelector(".hr-org-invitation"):null;
+   const limit=Math.max(0,Math.min(safeBottom(m),org?org.getBoundingClientRect().top-m.top-12:Infinity));
    const key=[vw,m.width,m.height,limit,r.left,r.top-m.top,r.height,fs?.top-m.top,fe?.bottom-m.top].map(x=>Math.round(x||0)).join(":");
    if(key===lastKey)return;lastKey=key;layer.replaceChildren();layer.hidden=vw<1100||limit<100;layer.style.bottom="auto";layer.style.height=limit+"px";if(layer.hidden)return;
    const image=(name,x,y,w,angle)=>{
@@ -85,7 +86,7 @@
    const banner=document.querySelector("main .hr-hero,section[class*='banner']");
    const bounds=layer.getBoundingClientRect();
    const floor=Math.max(10,banner?banner.getBoundingClientRect().bottom-bounds.top+10:10);
-   const fitted= [ "red-river-ancestry.html","passenger-lists.html","hbc-records.html" ].includes(page);
+   const fitted= [ "red-river-ancestry.html","passenger-lists.html","hbc-records.html","metis-scrip.html" ].includes(page);
    const alignPair=()=>{
     if(pair.length!==p.left.length+p.right.length||pair.some(a=>!a.img.isConnected||!a.img.naturalWidth))return;
     const measured=pair.map(a=>{
@@ -94,6 +95,7 @@
      if(fitted){
       const gap=a.side==="left"?r.left-bounds.left:bounds.right-r.right;
       w=Math.min(w,Math.max(1,gap-20));
+      if(page==="metis-scrip.html"&&fs)w=Math.min(w,Math.max(1,(a.side==="left"?fs.left-bounds.left:bounds.right-fs.right)-20));
       if(fs)w=Math.min(w,Math.max(1,(fs.top-bounds.top-8-floor)/ratio));
       a.img.style.left=(a.side==="left"?gap/2:bounds.width-gap/2)+"px";
      }
