@@ -93,6 +93,20 @@ body.metis-resource-page main .hr-resource-layout{position:relative;isolation:is
 body.metis-resource-page main .hr-resource-primary,body.metis-resource-page main .hr-resource-advice{position:relative;z-index:1}
 body.metis-resource-page main .hr-resource-fiddle-left{display:none}
 @media(min-width:1100px){body.metis-resource-page main .hr-resource-fiddle-left{display:block;position:absolute;z-index:0;left:max(-85px,calc((1320px - 100vw)/2 + 10px));top:clamp(130px,15vw,200px);width:clamp(180px,20vw,300px);height:auto;max-width:none;opacity:.15;transform:rotate(-12deg);pointer-events:none;border:0;box-shadow:none;margin:0}}
+</style><style>
+/* Keep the left fiddle visible beside the introduction, with only a small overlap into the cards. */
+body.metis-resource-page main .hr-resource-fiddle-left{display:none}
+body.metis-resource-page main .hr-resource-vine{display:none}
+@media(min-width:1100px){
+body.metis-resource-page main .hr-resource-layout{grid-template-columns:minmax(0,3fr) minmax(240px,1fr);width:min(calc(100% - 64px),1320px);padding-left:clamp(130px,15vw,230px)}
+body.metis-resource-page main .hr-resource-fiddle-left{display:block;left:0;top:24px;width:clamp(180px,18vw,270px);max-width:none;transform:rotate(-12deg);opacity:.15}
+body.metis-resource-page main .hr-resource-vine{display:grid;place-items:center;position:relative;width:100%;height:280px;margin:20px auto 0;pointer-events:none}
+body.metis-resource-page main .hr-resource-vine img{position:absolute;left:50%;top:50%;width:280px;height:auto;max-width:none;max-height:220px;object-fit:contain;transform:translate(-50%,-50%) rotate(-90deg);opacity:.15;border:0;box-shadow:none;margin:0}
+}
+@media(min-width:1500px){
+body.metis-resource-page main .hr-resource-layout{width:min(calc(100% - 80px),1560px);padding-left:250px}
+body.metis-resource-page main .hr-resource-fiddle-left{width:290px;left:-12px}
+}
 </style></head>
 <body class="metis-resource-page">
   <header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html">Where to Begin</a><a href="metis-resources.html" aria-current="page">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header>
@@ -115,7 +129,7 @@ body.metis-resource-page main .hr-resource-fiddle-left{display:none}
 <a class="hr-resource-card" href="passenger-lists.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/passenger-lists-banner.png" alt="" loading="lazy"></div><h3>7. Passenger Lists</h3></a><a class="hr-resource-card hr-guidance-card" href="research-ethics.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/research-ethics-banner.jpg" alt="" loading="lazy"></div><h3>Research Ethics and Respectful Practice</h3></a>
 <a class="hr-resource-card hr-guidance-card" href="indigenous-case-studies.html"><div class="hr-gallery-image" aria-hidden="true"><img src="images/indigenous-case-studies-banner.png" alt="" loading="lazy"></div><h3>Indigenous Case Studies</h3></a></div></section>
   </div>
-  <aside class="hr-resource-advice" aria-label="Research advice"><p class="resource-advice"><strong>My biggest piece of advice is this:</strong> Do not rely only on family tree websites to build your family tree. Follow the sources. Open the records. Read the files. Download them when you can, order them if you can. Sometimes family tree websites only give you a small amount of information when there is MUCH more to find in the whole file.</p><img class="hr-resource-fiddle" src="images/dot-art-fiddle.png" alt="" aria-hidden="true"></aside>
+  <aside class="hr-resource-advice" aria-label="Research advice"><p class="resource-advice"><strong>My biggest piece of advice is this:</strong> Do not rely only on family tree websites to build your family tree. Follow the sources. Open the records. Read the files. Download them when you can, order them if you can. Sometimes family tree websites only give you a small amount of information when there is MUCH more to find in the whole file.</p><div class="hr-resource-vine" aria-hidden="true"><img src="images/imagesdot-art-floral-vine.png" alt=""></div></aside>
 </div>
   </main><section class="hr-contact"><h2>Get in Touch</h2><p>Whether your roots lead you to the banks of the Red River or somewhere beyond, I'm always happy to hear from you.</p><a class="hr-btn" href="mailto:hiddenroots.juanitajordan@gmail.com">Contact Hidden Roots</a></section>
 
