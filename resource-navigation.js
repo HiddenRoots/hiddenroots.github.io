@@ -47,9 +47,9 @@
   "index.html":{intro:".hr-welcome",left:["fiddle"],right:["fiddle"],size:540,home:true},
   "metis-resources.html":{intro:".resource-intro",left:["fiddle"],right:["fiddle"],size:560,flowers:".resource-directory"},
   "red-river-ancestry.html":{intro:".hr-featured-resource",left:[cl],right:[cr],size:440,flowers:".hr-featured-resource"},
-  "metis-scrip.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index"},
-  "hbc-records.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index"},
-  "passenger-lists.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index"},
+  "metis-scrip.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index",noVertical:true},
+  "hbc-records.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index",noVertical:true},
+  "passenger-lists.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index",noVertical:true},
   "presentations.html":{intro:".presentations-intro",left:["fiddle"],right:["fiddle"],size:630}
  };
  if(revised[page]){
@@ -97,6 +97,7 @@
      if(w<40)return;
      const h=w*ratio;
      image(cl,left/2,top+h/2,w,0);image(cr,m.width-right/2,top+h/2,w,0);
+     if(p.noVertical)return;
      const start=top+h+16;
      withVineRatio(vratio=>{
       if(lastKey!==drawKey||!layer.isConnected)return;
