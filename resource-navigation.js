@@ -46,10 +46,10 @@
  const revised={
   "index.html":{intro:".hr-welcome",left:["fiddle"],right:["fiddle"],size:540,home:true},
   "metis-resources.html":{intro:".resource-intro",left:["fiddle"],right:["fiddle"],size:560,flowers:".resource-directory"},
-  "red-river-ancestry.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
+  "red-river-ancestry.html":{intro:".hr-featured-resource",left:[cl],right:[cr],size:440,flowers:".hr-featured-resource"},
   "metis-scrip.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index"},
-  "hbc-records.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
-  "passenger-lists.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".census-section"},
+  "hbc-records.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index"},
+  "passenger-lists.html":{intro:".census-intro",left:[cl],right:[cr],size:440,flowers:".hr-research-index"},
   "presentations.html":{intro:".presentations-intro",left:["fiddle"],right:["fiddle"],size:630}
  };
  if(revised[page]){
@@ -72,7 +72,8 @@
    const vw=document.documentElement.clientWidth,m=main.getBoundingClientRect(),r=intro.getBoundingClientRect();
    const sections=p.flowers?Array.from(main.querySelectorAll(p.flowers)):[];
    const fs=sections[0]?.getBoundingClientRect(),fe=sections.at(-1)?.getBoundingClientRect();
-   const org=page==="metis-scrip.html"?main.querySelector(".hr-org-invitation"):null;
+   const refit=["red-river-ancestry.html","hbc-records.html","passenger-lists.html","metis-scrip.html"].includes(page);
+   const org=refit?main.querySelector(".hr-org-invitation"):null;
    const limit=Math.max(0,Math.min(safeBottom(m),org?org.getBoundingClientRect().top-m.top-12:Infinity));
    const key=[vw,m.width,m.height,limit,r.left,r.top-m.top,r.height,fs?.top-m.top,fe?.bottom-m.top].map(x=>Math.round(x||0)).join(":");
    if(key===lastKey)return;lastKey=key;layer.replaceChildren();layer.hidden=vw<1100||limit<100;layer.style.bottom="auto";layer.style.height=limit+"px";if(layer.hidden)return;
@@ -81,6 +82,31 @@
     img.style.cssText="position:absolute;display:block;width:"+w+"px;height:auto;max-width:none;max-height:none;left:"+x+"px;top:"+y+"px;transform:translate(-50%,-50%) rotate("+angle+"deg);border:0;border-radius:0;box-shadow:none;margin:0;padding:0;mix-blend-mode:multiply";
     layer.append(img);
    };
+   if(refit){
+    const content=fs||r;
+    const left=Math.max(0,Math.min(r.left,content.left)-m.left),right=Math.max(0,m.right-Math.max(r.right,content.right));
+    const width=Math.min(330,left-24,right-24);
+    const top=Math.max(8,r.top-m.top),end=Math.min(limit,fe?fe.bottom-m.top:r.bottom-m.top);
+    if(width<50||end-top<60)return;
+    const drawKey=key;
+    const assets=[cl,cr].map(name=>{const img=new Image();img.src=src(name);return img;});
+    Promise.all(assets.map(img=>img.decode())).then(()=>{
+     if(lastKey!==drawKey||!layer.isConnected)return;
+     const ratio=Math.max(...assets.map(img=>img.naturalHeight/img.naturalWidth));
+     const w=Math.min(width,(end-top-12)/ratio);
+     if(w<40)return;
+     const h=w*ratio;
+     image(cl,left/2,top+h/2,w,0);image(cr,m.width-right/2,top+h/2,w,0);
+     const start=top+h+16;
+     withVineRatio(vratio=>{
+      if(lastKey!==drawKey||!layer.isConnected)return;
+      const fit=vineFit(end-start,Math.min(235,left-24,right-24),vratio);if(!fit)return;
+      const first=start+(end-start-fit.total)/2+fit.length/2;
+      for(const side of ["left","right"])for(let i=0;i<fit.count;i++)image(vine,side==="left"?left/2:m.width-right/2,first+i*(fit.length+fit.gap),fit.length,side==="left"?90:-90);
+     });
+    }).catch(()=>{});
+    return;
+   }
    const leftGap=r.left,rightGap=vw-r.right;
    const pair=[];
    const banner=document.querySelector("main .hr-hero,section[class*='banner']");
