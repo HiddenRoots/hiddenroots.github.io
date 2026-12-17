@@ -107,6 +107,15 @@ body.metis-resource-page main .hr-resource-vine img{position:absolute;left:50%;t
 body.metis-resource-page main .hr-resource-layout{width:min(calc(100% - 80px),1560px);padding-left:250px}
 body.metis-resource-page main .hr-resource-fiddle-left{width:290px;left:-12px}
 }
+</style><style>
+/* Match the homepage fiddle sizing; use the full available height for the intact right vine. */
+@media(min-width:1100px){
+body.metis-resource-page main .hr-resource-layout{padding-left:clamp(230px,calc((100vw - 900px)*.58),420px);width:calc(100% - 48px);max-width:1800px;align-items:stretch}
+body.metis-resource-page main .hr-resource-fiddle-left{width:min(540px,32vw,max(265px,calc((100vw - 900px)*.68)));left:calc(clamp(230px,calc((100vw - 900px)*.58),420px)/2);top:24px;transform:translateX(-50%) rotate(-8deg);max-width:none}
+body.metis-resource-page main .hr-resource-advice{display:flex;flex-direction:column}
+body.metis-resource-page main .hr-resource-vine{display:block;flex:1 1 0;min-height:0;height:auto;margin:16px 0 0;position:relative}
+body.metis-resource-page main .hr-resource-vine img{max-width:none;max-height:none;object-fit:contain;visibility:hidden}
+}
 </style></head>
 <body class="metis-resource-page">
   <header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html">Where to Begin</a><a href="metis-resources.html" aria-current="page">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header>
@@ -139,5 +148,7 @@ body.metis-resource-page main .hr-resource-fiddle-left{width:290px;left:-12px}
     <p>Where the Red River Flows <span aria-hidden="true">|</span> Grande Prairie, Alberta</p>
     
   </footer>
-</body>
+<script>
+(()=>{const layout=document.querySelector(".hr-resource-layout"),vine=layout.querySelector(".hr-resource-vine"),img=vine.querySelector("img"),fiddle=layout.querySelector(".hr-resource-fiddle-left"),contact=document.querySelector(".hr-contact");function fit(){if(innerWidth<1100)return;const r=vine.getBoundingClientRect(),stop=contact.getBoundingClientRect().top;const h=Math.max(0,Math.min(r.height,stop-r.top-12)),ratio=img.naturalWidth/img.naturalHeight;const length=Math.min(h,r.width*ratio);if(Number.isFinite(length)&&length>0){img.style.width=length+"px";img.style.height=length/ratio+"px";img.style.visibility="visible";}else img.style.visibility="hidden";}img.addEventListener("load",fit);window.addEventListener("resize",fit,{passive:true});window.addEventListener("load",fit);if("ResizeObserver"in window)new ResizeObserver(fit).observe(layout);fit();})();
+</script></body>
 </html>
