@@ -20,3 +20,8 @@ body .census-section.census-save.organization-callout,body.hr-home .hr-next-pair
 body .census-section.census-save.organization-callout h2,body.hr-home .hr-next-pair .hr-next.hr-organize h2{color:#9c4327}
 body .census-section.census-save.organization-callout p,body.hr-home .hr-next-pair .hr-next.hr-organize p{color:#26332e}
 body .census-section.census-save.organization-callout .organization-button,body.hr-home .hr-next-pair .hr-next.hr-organize .hr-btn{background:#bc5633;color:#fff;border:1px solid #bc5633;border-radius:4px}
+
+/* Keep previous and next resource buttons fitted to their labels, not full columns. */
+body main nav.resource-sequence .resource-sequence-row a:is(.resource-prev,.resource-next){width:fit-content;max-width:min(100%,300px);min-width:0}
+body main nav.resource-sequence .resource-sequence-row a.resource-prev{justify-self:start}
+body main nav.resource-sequence .resource-sequence-row a.resource-next{justify-self:end}
