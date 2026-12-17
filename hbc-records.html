@@ -104,6 +104,15 @@ body.metis-resource-page main .hr-resource-grid a.hr-resource-card:nth-child(n){
 body.metis-resource-page main .hr-resource-grid a.hr-resource-card h3{background:#143f34;color:#fff;width:100%;box-sizing:border-box;gap:8px}
 body.metis-resource-page main .hr-resource-grid a.hr-resource-card h3::after{content:"→";flex:none;font-family:Arial,sans-serif}
 body.metis-resource-page main .hr-resource-grid a.hr-resource-card:hover h3{background:#205446;text-decoration:underline;text-underline-offset:3px}
+</style><style>
+/* Compact resource actions: explanations remain outside the clickable button. */
+body main .hr-compact-link{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0;max-width:100%}
+body main .hr-compact-link .hr-link-description{font-size:.95rem;line-height:1.45;color:#26332e;margin:0;text-align:left}
+body main .hr-compact-link a.census-link-card[href]{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;width:fit-content;max-width:100%;min-height:40px;padding:8px 14px;box-shadow:none;border-radius:4px;font-size:.95rem;line-height:1.3;text-align:center;white-space:normal;overflow-wrap:anywhere}
+body main .hr-compact-link a.census-link-card[href] strong{font-size:inherit;line-height:inherit}
+body main .hr-compact-link a.census-link-card[href] strong::after{margin-left:4px}
+body main.census-page .hr-research-index .census-links:has(.hr-compact-link){grid-template-columns:1fr;gap:12px;margin:10px 0 0}
+body main .case-entry .census-links:has(.hr-compact-link){display:block;margin:8px 0 0}
 </style></head>
 <body class="hbc-page">
   <header class="hr-head"><div class="hr-wrap"><a class="hr-logo" href="index.html"><img src="images/hidden-roots-logo.png" alt=""><span><strong>Hidden Roots</strong><small>Where the Red River Flows</small></span></a><nav class="hr-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="where-to-begin.html">Where to Begin</a><a href="metis-resources.html" aria-current="page">Métis Resources</a><a href="research-services.html">Research Services</a><a href="presentations.html">Presentations</a><a href="about.html">About</a></nav></div></header><section class="hbc-banner"><img class="hbc-photo-desktop" src="images/hbc-blanket-final.png" alt=""><div class="hr-wrap"><h1>Hudson's Bay Company Records</h1><p>Explore fur trade records and follow your ancestors through their working lives.</p><img class="hbc-photo-mobile" src="images/hbc-blanket-final.png" alt="Hudson's Bay Company blanket from my personal collection"></div></section><div class="hr-wrap"><p class="hbc-photo-credit">Hudson's Bay Company blanket from my personal collection.</p></div>
@@ -119,20 +128,14 @@ body.metis-resource-page main .hr-resource-grid a.hr-resource-card:hover h3{back
       <h2>Hudson's Bay Company Biographical Sheets</h2>
       <p>The biographical sheets bring together details about people who worked for the Hudson's Bay Company or the North West Company. Not every employee has a sheet, but the ones that are there can hold names, dates, jobs, locations and references to other records.</p>
       <div class="census-links">
-        <a class="census-link-card" href="https://www.gov.mb.ca/chc/archives/hbca/biographical/index.html" target="_blank" rel="noopener">
-          <strong>Open the Biographical Sheets</strong>
-          <span>Search the collection by surname.</span>
-        </a>
+        <div class="hr-compact-link"><p class="hr-link-description">Search the collection by surname.</p><a class="census-link-card" href="https://www.gov.mb.ca/chc/archives/hbca/biographical/index.html" target="_blank" rel="noopener"><strong>Open the Biographical Sheets</strong></a></div>
       </div>
     </section>
 <section class="census-section" id="resource-panel-2" aria-labelledby="resource-tab-2">
       <h2>Hudson's Bay Company Archives</h2>
       <p>The main archives has name indexes, servants' contracts, fur trade post maps, ship histories, Red River baptism, marriage and burial extracts, and thousands of digitized records from before 1870. It is very detailed, well organized and easy to explore.</p>
       <div class="census-links">
-        <a class="census-link-card" href="https://www.gov.mb.ca/chc/archives/hbca/" target="_blank" rel="noopener">
-          <strong>Open the Hudson's Bay Company Archives</strong>
-          <span>Explore the full collection.</span>
-        </a>
+        <div class="hr-compact-link"><p class="hr-link-description">Explore the full collection.</p><a class="census-link-card" href="https://www.gov.mb.ca/chc/archives/hbca/" target="_blank" rel="noopener"><strong>Open the Hudson's Bay Company Archives</strong></a></div>
       </div>
     </section></div></div>
 <section class="hr-org-invitation"><div class="hr-org-copy"><h2>Keeping Your Records Organized</h2><p>Found some records? Where are you going to put them?</p><p>Come along with me and I'll show you how I keep my own family history organized.</p></div><div class="organization-actions"><a class="organization-button" href="research-guides.html">Organize Your Family History</a></div></section>
