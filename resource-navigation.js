@@ -46,9 +46,9 @@
  const revised={
   "index.html":{intro:".hr-welcome",left:["fiddle"],right:["fiddle"],size:540,home:true},
 
-  "red-river-ancestry.html":{intro:".hr-featured-resource",left:[vine],right:[vine],size:235,flowers:".hr-featured-resource"},
+  "red-river-ancestry.html":{intro:".hr-featured-resource",left:[vine],right:[vine],size:265,flowers:".hr-featured-resource",extendToOrange:true},
   "metis-scrip.html":{intro:".census-intro",left:[vine],right:[vine],size:235,flowers:".hr-research-index"},
-  "hbc-records.html":{intro:".census-intro",left:[vine],right:[vine],size:235,flowers:".hr-research-index"},
+  "hbc-records.html":{intro:".census-intro",left:[vine],right:[vine],size:265,flowers:".hr-research-index",extendToOrange:true},
   "passenger-lists.html":{intro:".census-intro",left:[vine],right:[vine],size:235,flowers:".hr-research-index"},
   "presentations.html":{intro:".presentations-intro",left:["fiddle"],right:["fiddle"],size:630}
  };
@@ -74,7 +74,9 @@
    const fs=sections[0]?.getBoundingClientRect(),fe=sections.at(-1)?.getBoundingClientRect();
    const refit=["red-river-ancestry.html","hbc-records.html","passenger-lists.html","metis-scrip.html"].includes(page);
    const org=refit?main.querySelector(".hr-org-invitation"):null;
-   const limit=Math.max(0,Math.min(safeBottom(m),org?org.getBoundingClientRect().top-m.top-12:Infinity));
+   const orgRect=org?.getBoundingClientRect();
+   const navRect=main.querySelector(".resource-sequence")?.getBoundingClientRect();
+   const limit=Math.max(0,p.extendToOrange&&orgRect?Math.min(m.height,orgRect.bottom-m.top-5,navRect?navRect.top-m.top-8:Infinity):Math.min(safeBottom(m),orgRect?orgRect.top-m.top-12:Infinity));
    const key=[vw,m.width,m.height,limit,r.left,r.top-m.top,r.height,fs?.top-m.top,fe?.bottom-m.top].map(x=>Math.round(x||0)).join(":");
    if(key===lastKey)return;lastKey=key;layer.replaceChildren();layer.hidden=vw<1100||limit<100;layer.style.bottom="auto";layer.style.height=limit+"px";if(layer.hidden)return;
    const image=(name,x,y,w,angle)=>{
@@ -84,13 +86,14 @@
    };
    if(refit){
     const content=fs||r;
-    const left=Math.max(0,Math.min(r.left,content.left)-m.left),right=Math.max(0,m.right-Math.max(r.right,content.right));
-    const top=Math.max(12,r.top-m.top),end=Math.min(limit,fe?fe.bottom-m.top:r.bottom-m.top);
+    const left=Math.max(0,Math.min(r.left,content.left,p.extendToOrange&&orgRect?orgRect.left:Infinity)-m.left),right=Math.max(0,m.right-Math.max(r.right,content.right,p.extendToOrange&&orgRect?orgRect.right:-Infinity));
+    const top=Math.max(12,r.top-m.top),end=p.extendToOrange?limit:Math.min(limit,fe?fe.bottom-m.top:r.bottom-m.top);
     const drawKey=key;
     withVineRatio(ratio=>{
      if(lastKey!==drawKey||!layer.isConnected)return;
-     const fit=vineFit(end-top,Math.min(235,left-24,right-24),ratio);if(!fit)return;
-     const first=top+(end-top-fit.total)/2+fit.length/2;
+     const maxWidth=Math.min(p.size,left-(p.extendToOrange?12:24),right-(p.extendToOrange?12:24));
+     const fit=p.extendToOrange?(()=>{const room=end-top;if(room<100||maxWidth<30)return null;const length=Math.min(room,maxWidth*ratio);return {count:1,length,gap:0,total:length};})():vineFit(end-top,maxWidth,ratio);if(!fit)return;
+     const first=p.extendToOrange?end-fit.length/2:top+(end-top-fit.total)/2+fit.length/2;
      for(const side of ["left","right"])for(let i=0;i<fit.count;i++)image(vine,side==="left"?left/2:m.width-right/2,first+i*(fit.length+fit.gap),fit.length,side==="left"?90:-90);
     });
     return;
